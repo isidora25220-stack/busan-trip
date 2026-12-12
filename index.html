@@ -1256,16 +1256,21 @@
 
         const defaultKoreanPhrases = [
             { cat: '禮貌問候', zh: '你好 / 謝謝', ko: '안녕하세요 / 감사합니다', pron: 'An-nyeong-ha-se-yo / Gam-sa-ham-ni-da' },
+            { cat: '餐廳點餐', zh: '我們總共4位', ko: '저희는 총 4명입니다.', pron: 'Jeo-hui-neun chong ne-myeong-im-ni-da' },
+            { cat: '餐廳點餐', zh: '我們總共2位', ko: '저희는 총 2명입니다.', pron: 'Jeo-hui-neun chong du-myeong-im-ni-da' },
             { cat: '餐廳點餐', zh: '請給我菜單（有中文菜單嗎？）', ko: '메뉴판 주세요 (중국어 메뉴 있어요?)', pron: 'Me-nyu-pan ju-se-yo' },
+            { cat: '飲食過敏', zh: '有花生過敏者，餐點請不要加花生，謝謝', ko: '땅콩 알레르기가 있는 분은 음식에 땅콩을 넣지 마세요. 감사합니다.', pron: 'Ttang-kong al-le-reu-gi-ga it-neun bu-neun eum-si-ge ttang-kong-eul neo-ji ma-se-yo' },
             { cat: '餐廳點餐', zh: '請不要放香菜 / 不要太辣', ko: '고수 빼주세요 / 덜 맵게 해주세요', pron: 'Go-su ppae-ju-se-yo / Deol maep-ge hae-ju-se-yo' },
             { cat: '餐廳結帳', zh: '請幫我結帳（可以刷卡嗎？）', ko: '계산해 주세요 (카드 돼요?)', pron: 'Gye-san-hae ju-se-yo (Ka-deu dwae-yo?)' },
+            { cat: '購物結帳', zh: '請給我收據，謝謝', ko: '영수증을 주세요. 감사합니다.', pron: 'Yeong-su-jeung-eul ju-se-yo. Gam-sa-ham-ni-da' },
             { cat: '購物退稅', zh: '這個多少錢？可以退稅嗎？', ko: '이거 얼마예요? 텍스 프리 돼요?', pron: 'I-geo eol-ma-ye-yo? Tax free dwae-yo?' },
+            { cat: '交通問路', zh: '不好意思，請問這裡要怎麼到達?', ko: '죄송합니다. 여기로 어떻게 가나요?', pron: 'Joe-song-ham-ni-da. Yeo-gi-ro eo-tteo-ke ga-na-yo?' },
             { cat: '交通問路', zh: '請載我去這裡（給司機看）', ko: '여기까지 가 주세요', pron: 'Yeo-gi-kka-ji ga ju-se-yo' }
         ];
 
         const defaultChecklist = [
             { id: 'c1', text: '護照正本（確認效期 6 個月以上）', done: false },
-            { id: 'c2', text: '韓國 K-ETA / 电子入境卡申報確認', done: false },
+            { id: 'c2', text: '韓國 K-ETA / 電子入境卡申報確認', done: false },
             { id: 'c3', text: '韓國 eSIM / 漫遊網路開通', done: false },
             { id: 'c4', text: 'T-money 交通卡 / WOWPASS 卡', done: false },
             { id: 'c5', text: '韓國雙圓孔轉接頭 (220V) & 行動電源', done: false },
@@ -1280,7 +1285,18 @@
         let hotelsData = JSON.parse(localStorage.getItem('busan2027_hotels')) || defaultHotelsData;
         let foodData = JSON.parse(localStorage.getItem('busan2027_foods')) || defaultFoodData;
         let triedFoods = JSON.parse(localStorage.getItem('busan2027_triedFoods')) || [];
-        let koreanPhrases = JSON.parse(localStorage.getItem('busan2027_phrases')) || defaultKoreanPhrases;
+        let koreanPhrases = (() => {
+            const saved = JSON.parse(localStorage.getItem('busan2027_phrases'));
+            if (!saved) return [...defaultKoreanPhrases];
+            const existingKoSet = new Set(saved.map(p => p.ko));
+            const newlyAdded = defaultKoreanPhrases.filter(p => !existingKoSet.has(p.ko));
+            if (newlyAdded.length > 0) {
+                const merged = [...saved, ...newlyAdded];
+                localStorage.setItem('busan2027_phrases', JSON.stringify(merged));
+                return merged;
+            }
+            return saved;
+        })();
         let checklist = JSON.parse(localStorage.getItem('busan2027_checklist')) || defaultChecklist;
         let tripMembers = JSON.parse(localStorage.getItem('busan2027_members')) || ['我', '旅伴A'];
         let expenses = JSON.parse(localStorage.getItem('busan2027_expenses')) || [];
@@ -1379,11 +1395,20 @@
         function renderDaySelector() {
             const container = document.getElementById('day-selector');
             container.innerHTML = itineraryData.map(d => `
-                <button onclick="selectDay(${d.day})" class="day-pill shrink-0 px-4 py-2.5 rounded-2xl text-left ${d.day === currentDay ? 'active' : ''}">
-                    <div class="text-[11px] font-bold opacity-75">Day ${d.day} · ${d.date}</div>
-                    <div class="text-xs sm:text-sm font-black">${d.shortTitle}</div>
+                <div class="day-pill shrink-0 px-3.5 py-2 rounded-2xl flex items-center gap-2 cursor-pointer ${d.day === currentDay ? 'active' : ''}" onclick="selectDay(${d.day})">
+                    <div class="text-left">
+                        <div class="text-[11px] font-bold opacity-75">Day ${d.day} · ${d.date}</div>
+                        <div class="text-xs sm:text-sm font-black">${d.shortTitle}</div>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); selectDay(${d.day}); openEditDayMetaModal();" class="p-1.5 rounded-xl hover:bg-[#FFFFFF]/80 text-[#765C4D] transition" title="編輯 Day ${d.day} 日期與標題">
+                        <i class="fa-solid fa-pen text-[11px]"></i>
+                    </button>
+                </div>
+            `).join('') + `
+                <button type="button" onclick="addNewTripDay()" class="shrink-0 px-3.5 py-2.5 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1 border border-dashed border-[#B99A83]" title="新增一天行程">
+                    <i class="fa-solid fa-plus"></i> 加一天
                 </button>
-            `).join('');
+            `;
         }
 
         function selectDay(dayNum) {
@@ -1392,137 +1417,134 @@
             renderDayContent(dayNum);
         }
 
-        function getTagBadgeStyle(tag) {
-            const styles = {
-                '景點': 'bg-[#DCE6D8] text-[#49382F]',
-                '美食': 'bg-[#F6DCE1] text-[#49382F]',
-                '咖啡': 'bg-[#F3E9DC] text-[#765C4D]',
-                '交通': 'bg-[#EFE5DA] text-[#49382F]',
-                '購物': 'bg-[#EFBCC5]/60 text-[#49382F]',
-                '體驗': 'bg-[#F6DCE1]/80 text-[#765C4D]',
-                '住宿': 'bg-[#F3E9DC] text-[#49382F]'
-            };
-            return styles[tag] || 'bg-[#F3E9DC] text-[#765C4D]';
-        }
-
         function renderDayContent(dayNum) {
-            const dayObj = itineraryData.find(d => d.day === dayNum);
+            const dayObj = itineraryData.find(d => d.day === dayNum) || itineraryData[0];
             if (!dayObj) return;
+            currentDay = dayObj.day;
 
-            // 渲染當日標題卡
-            document.getElementById('day-header-card').innerHTML = `
+            const headerCard = document.getElementById('day-header-card');
+            headerCard.innerHTML = `
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="flex-1 min-w-[220px]">
-                        <div class="flex items-center gap-2 mb-1.5">
-                            <span class="px-3 py-0.5 rounded-full bg-[#F6DCE1] text-[#49382F] text-xs font-black">Day ${dayObj.day} · ${dayObj.date}</span>
-                            <span class="text-xs font-bold text-[#9B8779]">共 ${dayObj.items.length} 個行程</span>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F6DCE1] text-[#49382F] text-xs font-black mb-2">
+                            <span>Day ${dayObj.day}</span>
+                            <span>·</span>
+                            <span>${dayObj.date}</span>
                         </div>
                         <h3 class="text-lg sm:text-xl font-black text-[#49382F] mb-1">${dayObj.title}</h3>
-                        <p class="text-xs sm:text-sm text-[#9B8779] leading-relaxed">${dayObj.summary}</p>
+                        <p class="text-xs sm:text-sm text-[#9B8779] leading-relaxed">${dayObj.summary || ''}</p>
                     </div>
-                    <button onclick="openEditDayMetaModal()" class="px-3.5 py-2 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1.5 shrink-0">
-                        <i class="fa-solid fa-pen"></i> 編輯日期與主題
-                    </button>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="openEditDayMetaModal()" class="px-3.5 py-2 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen"></i> 編輯日期與主題
+                        </button>
+                        ${itineraryData.length > 1 ? `
+                            <button onclick="deleteCurrentDay()" class="p-2 rounded-2xl btn-cream-secondary text-xs font-bold text-[#9B8779] hover:text-[#49382F]" title="刪除這一天">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        ` : ''}
+                    </div>
                 </div>
             `;
 
-            // 渲染行程列表
-            const timelineEl = document.getElementById('itinerary-timeline');
-            if (dayObj.items.length === 0) {
-                timelineEl.innerHTML = `
+            const timeline = document.getElementById('itinerary-timeline');
+            if (!dayObj.items || dayObj.items.length === 0) {
+                timeline.innerHTML = `
                     <div class="cream-card p-8 text-center">
-                        <p class="text-sm font-bold text-[#9B8779] mb-3">這一天還沒有安排行程喔，點擊下方按鈕開始規劃吧 ♡</p>
-                        <button onclick="openAddItemModal()" class="px-4 py-2 rounded-2xl btn-cream-primary text-xs font-bold">+ 新增第一個行程</button>
+                        <p class="text-sm font-bold text-[#9B8779] mb-3">這一天還沒有安排行程喔 ♡</p>
+                        <button onclick="openAddItemModal()" class="px-4 py-2 rounded-2xl btn-cream-primary text-xs font-bold">
+                            <i class="fa-solid fa-plus mr-1"></i> 立即新增第一個景點
+                        </button>
                     </div>
                 `;
                 return;
             }
 
-            timelineEl.innerHTML = dayObj.items.map((item, idx) => {
-                const naverUrl = item.ko ? `https://map.naver.com/p/search/${encodeURIComponent(item.ko)}` : '';
-                const googleUrl = item.ko ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.ko + ' Busan')}` : '';
+            const tagStyles = {
+                '景點': 'bg-[#F6DCE1] text-[#49382F]',
+                '美食': 'bg-[#EFBCC5]/60 text-[#49382F]',
+                '咖啡': 'bg-[#F3E9DC] text-[#765C4D]',
+                '交通': 'bg-[#DCE6D8] text-[#49382F]',
+                '購物': 'bg-[#F6DCE1]/80 text-[#765C4D]',
+                '體驗': 'bg-[#DCE6D8]/80 text-[#49382F]',
+                '住宿': 'bg-[#F3E9DC] text-[#49382F]'
+            };
 
-                return `
-                    <div class="cream-card p-5 relative">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                            <div class="flex items-center gap-2">
-                                <span class="px-3 py-1 rounded-xl bg-[#765C4D] text-white text-xs font-extrabold tracking-wide">${item.time}</span>
-                                <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${getTagBadgeStyle(item.tag)}">${item.tag}</span>
-                                ${item.cost ? `<span class="text-xs font-bold text-[#765C4D] bg-[#FFF9F2] border border-[#EFE5DA] px-2.5 py-1 rounded-xl">${item.cost}</span>` : ''}
-                            </div>
-                            <!-- 排序、編輯、刪除按鈕 -->
-                            <div class="flex items-center gap-1">
-                                <button onclick="moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-xl text-[#9B8779] hover:bg-[#F3E9DC] hover:text-[#49382F] disabled:opacity-30 transition" title="上移">
-                                    <i class="fa-solid fa-arrow-up text-xs"></i>
-                                </button>
-                                <button onclick="moveItem(${idx}, 1)" ${idx === dayObj.items.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-xl text-[#9B8779] hover:bg-[#F3E9DC] hover:text-[#49382F] disabled:opacity-30 transition" title="下移">
-                                    <i class="fa-solid fa-arrow-down text-xs"></i>
-                                </button>
-                                <button onclick="openEditItemModal('${item.id}')" class="px-2.5 py-1.5 rounded-xl btn-cream-secondary text-xs font-bold ml-1" title="編輯">
-                                    <i class="fa-solid fa-pen"></i>
-                                </button>
-                                <button onclick="confirmDeleteItem('${item.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#F6DCE1]/70 hover:bg-[#EFBCC5] text-[#49382F] text-xs font-bold transition" title="刪除">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
+            timeline.innerHTML = dayObj.items.map((item, idx) => `
+                <div class="cream-card p-5 relative">
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-2.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-xl bg-[#49382F] text-[#FFF9F2] text-xs font-black tracking-wide">${item.time}</span>
+                            <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${tagStyles[item.tag] || 'bg-[#F3E9DC] text-[#765C4D]'}">${item.tag}</span>
+                            ${item.cost ? `<span class="text-xs font-bold text-[#765C4D] bg-[#FFF9F2] border border-[#EFE5DA] px-2.5 py-0.5 rounded-xl">${item.cost}</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-xl hover:bg-[#F3E9DC] text-[#765C4D] disabled:opacity-30" title="上移">
+                                <i class="fa-solid fa-arrow-up text-xs"></i>
+                            </button>
+                            <button onclick="moveItem(${idx}, 1)" ${idx === dayObj.items.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-xl hover:bg-[#F3E9DC] text-[#765C4D] disabled:opacity-30" title="下移">
+                                <i class="fa-solid fa-arrow-down text-xs"></i>
+                            </button>
+                            <button onclick="openEditItemModal('${item.id}')" class="p-1.5 rounded-xl hover:bg-[#F3E9DC] text-[#765C4D]" title="編輯">
+                                <i class="fa-solid fa-pen text-xs"></i>
+                            </button>
+                            <button onclick="confirmDeleteItem('${item.id}')" class="p-1.5 rounded-xl hover:bg-[#F6DCE1] text-[#765C4D]" title="刪除">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <h4 class="text-base sm:text-lg font-black text-[#49382F] mb-1.5">${item.title}</h4>
+                    ${item.desc ? `<p class="text-xs sm:text-sm text-[#765C4D] leading-relaxed mb-3">${item.desc}</p>` : ''}
+
+                    ${item.photo ? `
+                        <div class="mb-3">
+                            <img src="${item.photo}" alt="${item.title}" onclick="openPhotoLightbox('${item.photo.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}')" class="w-full h-44 sm:h-52 object-cover rounded-2xl border border-[#EFE5DA] cursor-zoom-in hover:opacity-95 transition">
+                        </div>
+                    ` : ''}
+
+                    ${item.tip ? `
+                        <div class="p-3 rounded-2xl bg-[#FFF9F2] border border-[#EFE5DA] text-xs text-[#765C4D] mb-3 flex items-start gap-2">
+                            <span class="shrink-0">💡</span>
+                            <span>${item.tip}</span>
+                        </div>
+                    ` : ''}
+
+                    ${item.ko ? `
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#EFE5DA]">
+                            <button onclick="copyText('${item.ko.replace(/'/g, "\\'")}')" class="text-xs font-bold text-[#765C4D] hover:underline flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i> 複製韓文：<span>${item.ko}</span>
+                            </button>
+                            <div class="flex items-center gap-1.5">
+                                <a href="https://map.naver.com/p/search/${encodeURIComponent(item.ko)}" target="_blank" class="px-3 py-1.5 rounded-xl btn-cream-sage text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-location-arrow"></i> Naver Map
+                                </a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.ko)}" target="_blank" class="px-2.5 py-1.5 rounded-xl btn-cream-secondary text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-map"></i> Google
+                                </a>
                             </div>
                         </div>
-
-                        <h4 class="text-base sm:text-lg font-black text-[#49382F] mb-1.5">${item.title}</h4>
-                        ${item.desc ? `<p class="text-xs sm:text-sm text-[#49382F]/85 leading-relaxed mb-3">${item.desc}</p>` : ''}
-
-                        ${item.photo ? `
-                            <div class="mb-3">
-                                <img src="${item.photo}" alt="${item.title}" onclick="openPhotoLightbox('${item.photo}', '${item.title.replace(/'/g, "\\'")}')" class="w-full max-h-60 object-cover rounded-2xl border border-[#EFE5DA] cursor-zoom-in hover:opacity-95 transition">
-                            </div>
-                        ` : ''}
-
-                        ${item.tip ? `
-                            <div class="bg-[#FFF9F2] border border-[#EFE5DA] rounded-2xl px-3.5 py-2.5 text-xs text-[#765C4D] mb-3 flex items-start gap-2">
-                                <span class="shrink-0 font-black">✿ TIP：</span>
-                                <span>${item.tip}</span>
-                            </div>
-                        ` : ''}
-
-                        ${item.ko ? `
-                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#EFE5DA]">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-xs font-bold text-[#49382F] bg-[#F3E9DC] px-2.5 py-1 rounded-xl">🇰🇷 ${item.ko}</span>
-                                    <button onclick="copyText('${item.ko.replace(/'/g, "\\'")}')" class="text-xs font-bold text-[#765C4D] hover:underline flex items-center gap-1">
-                                        <i class="fa-regular fa-copy"></i> 複製韓文
-                                    </button>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <a href="${naverUrl}" target="_blank" class="px-3 py-1.5 rounded-xl btn-cream-sage text-xs font-bold flex items-center gap-1">
-                                        <i class="fa-solid fa-location-arrow"></i> Naver Map
-                                    </a>
-                                    <a href="${googleUrl}" target="_blank" class="px-3 py-1.5 rounded-xl btn-cream-secondary text-xs font-bold flex items-center gap-1">
-                                        <i class="fa-solid fa-map"></i> Google
-                                    </a>
-                                </div>
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }).join('');
+                    ` : ''}
+                </div>
+            `).join('');
         }
 
         function moveItem(index, direction) {
             const dayObj = itineraryData.find(d => d.day === currentDay);
             if (!dayObj) return;
-            const targetIdx = index + direction;
-            if (targetIdx < 0 || targetIdx >= dayObj.items.length) return;
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= dayObj.items.length) return;
             const temp = dayObj.items[index];
-            dayObj.items[index] = dayObj.items[targetIdx];
-            dayObj.items[targetIdx] = temp;
+            dayObj.items[index] = dayObj.items[newIndex];
+            dayObj.items[newIndex] = temp;
             saveItineraryToStorage();
             renderDayContent(currentDay);
         }
 
-        // 行程新增/編輯 Modal 函式
         function openAddItemModal() {
-            document.getElementById('item-modal-title').textContent = `✿ 新增 Day ${currentDay} 行程`;
+            document.getElementById('item-modal-title').textContent = '✿ 新增行程項目';
             document.getElementById('edit-item-id').value = '';
-            document.getElementById('edit-item-time').value = '14:00';
+            document.getElementById('edit-item-time').value = '';
             document.getElementById('edit-item-tag').value = '景點';
             document.getElementById('edit-item-title').value = '';
             document.getElementById('edit-item-ko').value = '';
@@ -1535,7 +1557,7 @@
 
         function openEditItemModal(itemId) {
             const dayObj = itineraryData.find(d => d.day === currentDay);
-            const item = dayObj.items.find(i => i.id === itemId);
+            const item = dayObj?.items.find(i => i.id === itemId);
             if (!item) return;
             document.getElementById('item-modal-title').textContent = '✎ 編輯行程項目';
             document.getElementById('edit-item-id').value = item.id;
@@ -1546,10 +1568,9 @@
             document.getElementById('edit-item-cost').value = item.cost || '';
             document.getElementById('edit-item-desc').value = item.desc || '';
             document.getElementById('edit-item-tip').value = item.tip || '';
-
-            tempUploadedPhotoBase64 = item.photo || '';
-            document.getElementById('edit-item-photo-url').value = item.photo && !item.photo.startsWith('data:') ? item.photo : '';
             if (item.photo) {
+                tempUploadedPhotoBase64 = item.photo.startsWith('data:') ? item.photo : '';
+                document.getElementById('edit-item-photo-url').value = item.photo.startsWith('data:') ? '' : item.photo;
                 document.getElementById('item-photo-preview-img').src = item.photo;
                 document.getElementById('item-photo-preview-box').classList.remove('hidden');
             } else {
@@ -1570,37 +1591,42 @@
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement('canvas');
-                    const maxW = 900;
+                    const maxDim = 900;
                     let w = img.width;
                     let h = img.height;
-                    if (w > maxW) {
-                        h = Math.round((h * maxW) / w);
-                        w = maxW;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
                     }
                     canvas.width = w;
                     canvas.height = h;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, w, h);
-                    const compressed = canvas.toDataURL('image/jpeg', 0.78);
-                    tempUploadedPhotoBase64 = compressed;
+                    tempUploadedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.78);
                     document.getElementById('edit-item-photo-url').value = '';
-                    document.getElementById('item-photo-preview-img').src = compressed;
+                    document.getElementById('item-photo-preview-img').src = tempUploadedPhotoBase64;
                     document.getElementById('item-photo-preview-box').classList.remove('hidden');
-                    showToast('照片已載入並優化完成 📸');
+                    showToast('照片已載入並最佳化壓縮 📸');
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
+            event.target.value = '';
         }
 
         function previewItemPhotoUrl(url) {
             const trimmed = url.trim();
             if (trimmed) {
-                tempUploadedPhotoBase64 = trimmed;
+                tempUploadedPhotoBase64 = '';
                 document.getElementById('item-photo-preview-img').src = trimmed;
                 document.getElementById('item-photo-preview-box').classList.remove('hidden');
-            } else {
-                clearItemPhoto();
+            } else if (!tempUploadedPhotoBase64) {
+                document.getElementById('item-photo-preview-box').classList.add('hidden');
             }
         }
 
@@ -1620,9 +1646,13 @@
         function saveItemForm(e) {
             e.preventDefault();
             const dayObj = itineraryData.find(d => d.day === currentDay);
+            if (!dayObj) return;
             const id = document.getElementById('edit-item-id').value;
+            const photoUrl = document.getElementById('edit-item-photo-url').value.trim();
+            const finalPhoto = tempUploadedPhotoBase64 || photoUrl || '';
+
             const newItem = {
-                id: id || `item-${Date.now()}`,
+                id: id || `d${currentDay}-${Date.now()}`,
                 time: document.getElementById('edit-item-time').value.trim(),
                 tag: document.getElementById('edit-item-tag').value,
                 title: document.getElementById('edit-item-title').value.trim(),
@@ -1630,48 +1660,81 @@
                 cost: document.getElementById('edit-item-cost').value.trim(),
                 desc: document.getElementById('edit-item-desc').value.trim(),
                 tip: document.getElementById('edit-item-tip').value.trim(),
-                photo: tempUploadedPhotoBase64
+                photo: finalPhoto
             };
 
             if (id) {
                 const idx = dayObj.items.findIndex(i => i.id === id);
                 if (idx !== -1) dayObj.items[idx] = newItem;
-                showToast('已更新行程項目 ✨');
             } else {
                 dayObj.items.push(newItem);
-                showToast('已新增行程項目 🎉');
             }
             saveItineraryToStorage();
-            renderDaySelector();
             renderDayContent(currentDay);
             closeItemModal();
+            showToast('已儲存行程項目 ✿');
         }
 
         function confirmDeleteItem(itemId) {
-            openConfirmModal('確定要刪除這個行程嗎？', '刪除後可透過「重置預設」或備份檔恢復。', () => {
+            openConfirmModal('確定要刪除這個行程項目嗎？', '刪除後無法復原喔！', () => {
                 const dayObj = itineraryData.find(d => d.day === currentDay);
+                if (!dayObj) return;
                 dayObj.items = dayObj.items.filter(i => i.id !== itemId);
                 saveItineraryToStorage();
-                renderDaySelector();
                 renderDayContent(currentDay);
                 showToast('已刪除該行程');
             });
         }
 
+        function addNewTripDay() {
+            const nextDayNum = itineraryData.length + 1;
+            itineraryData.push({
+                day: nextDayNum,
+                date: `06/${String(4 + nextDayNum).padStart(2, '0')}`,
+                shortTitle: '自由探索',
+                title: `Day ${nextDayNum}｜釜山自由探索行程`,
+                summary: '點擊右上角「編輯日期與主題」自訂這一天的主題與簡介。',
+                items: []
+            });
+            saveItineraryToStorage();
+            selectDay(nextDayNum);
+            showToast(`已新增 Day ${nextDayNum} ✿`);
+        }
+
+        function deleteCurrentDay() {
+            if (itineraryData.length <= 1) {
+                showToast('至少需要保留一天行程喔！', true);
+                return;
+            }
+            openConfirmModal(`確定要刪除 Day ${currentDay} 嗎？`, '刪除後將自動重新編號剩餘天數。', () => {
+                itineraryData = itineraryData.filter(d => d.day !== currentDay).map((d, idx) => ({
+                    ...d,
+                    day: idx + 1
+                }));
+                saveItineraryToStorage();
+                selectDay(Math.min(currentDay, itineraryData.length));
+                showToast('已刪除該天行程');
+            });
+        }
+
         function openEditDayMetaModal() {
             const dayObj = itineraryData.find(d => d.day === currentDay);
+            if (!dayObj) return;
             document.getElementById('edit-day-date').value = dayObj.date || '';
             document.getElementById('edit-day-short-title').value = dayObj.shortTitle || '';
             document.getElementById('edit-day-title').value = dayObj.title;
             document.getElementById('edit-day-summary').value = dayObj.summary;
             document.getElementById('day-meta-modal').classList.remove('hidden');
         }
+
         function closeDayMetaModal() {
             document.getElementById('day-meta-modal').classList.add('hidden');
         }
+
         function saveDayMetaForm(e) {
             e.preventDefault();
             const dayObj = itineraryData.find(d => d.day === currentDay);
+            if (!dayObj) return;
             dayObj.date = document.getElementById('edit-day-date').value.trim();
             dayObj.shortTitle = document.getElementById('edit-day-short-title').value.trim();
             dayObj.title = document.getElementById('edit-day-title').value.trim();
@@ -1681,19 +1744,6 @@
             renderDayContent(currentDay);
             closeDayMetaModal();
             showToast('已更新當日日期與主題 ✨');
-        }
-        function closeDayMetaModal() {
-            document.getElementById('day-meta-modal').classList.add('hidden');
-        }
-        function saveDayMetaForm(e) {
-            e.preventDefault();
-            const dayObj = itineraryData.find(d => d.day === currentDay);
-            dayObj.title = document.getElementById('edit-day-title').value.trim();
-            dayObj.summary = document.getElementById('edit-day-summary').value.trim();
-            saveItineraryToStorage();
-            renderDayContent(currentDay);
-            closeDayMetaModal();
-            showToast('已更新當日主題 ✨');
         }
 
         function copyItineraryAsText() {
