@@ -908,8 +908,18 @@
     <!-- 3. 編輯「當日主題標題與簡介」Modal -->
     <div id="day-meta-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeDayMetaModal()">
         <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-md w-full p-6 shadow-xl">
-            <h3 class="text-lg font-black text-[#49382F] mb-4">✎ 編輯當日主題</h3>
+            <h3 class="text-lg font-black text-[#49382F] mb-4">✎ 編輯當日日期與主題</h3>
             <form onsubmit="saveDayMetaForm(event)" class="space-y-3.5">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">日期 *</label>
+                        <input type="text" id="edit-day-date" required placeholder="例如：06/05 (六)" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">膠囊短標題 *</label>
+                        <input type="text" id="edit-day-short-title" required placeholder="例如：抵達西面" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                    </div>
+                </div>
                 <div>
                     <label class="block text-xs font-bold text-[#765C4D] mb-1">當日主題標題 *</label>
                     <input type="text" id="edit-day-title" required class="w-full px-3.5 py-2.5 cream-input text-sm">
@@ -920,7 +930,7 @@
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeDayMetaModal()" class="px-4 py-2.5 rounded-2xl btn-cream-secondary text-xs font-bold">取消</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-2xl btn-cream-primary text-xs font-bold">儲存主題</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-2xl btn-cream-primary text-xs font-bold">儲存修改</button>
                 </div>
             </form>
         </div>
@@ -1411,7 +1421,7 @@
                         <p class="text-xs sm:text-sm text-[#9B8779] leading-relaxed">${dayObj.summary}</p>
                     </div>
                     <button onclick="openEditDayMetaModal()" class="px-3.5 py-2 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1.5 shrink-0">
-                        <i class="fa-solid fa-pen"></i> 編輯當日主題
+                        <i class="fa-solid fa-pen"></i> 編輯日期與主題
                     </button>
                 </div>
             `;
@@ -1650,9 +1660,27 @@
 
         function openEditDayMetaModal() {
             const dayObj = itineraryData.find(d => d.day === currentDay);
+            document.getElementById('edit-day-date').value = dayObj.date || '';
+            document.getElementById('edit-day-short-title').value = dayObj.shortTitle || '';
             document.getElementById('edit-day-title').value = dayObj.title;
             document.getElementById('edit-day-summary').value = dayObj.summary;
             document.getElementById('day-meta-modal').classList.remove('hidden');
+        }
+        function closeDayMetaModal() {
+            document.getElementById('day-meta-modal').classList.add('hidden');
+        }
+        function saveDayMetaForm(e) {
+            e.preventDefault();
+            const dayObj = itineraryData.find(d => d.day === currentDay);
+            dayObj.date = document.getElementById('edit-day-date').value.trim();
+            dayObj.shortTitle = document.getElementById('edit-day-short-title').value.trim();
+            dayObj.title = document.getElementById('edit-day-title').value.trim();
+            dayObj.summary = document.getElementById('edit-day-summary').value.trim();
+            saveItineraryToStorage();
+            renderDaySelector();
+            renderDayContent(currentDay);
+            closeDayMetaModal();
+            showToast('已更新當日日期與主題 ✨');
         }
         function closeDayMetaModal() {
             document.getElementById('day-meta-modal').classList.add('hidden');
