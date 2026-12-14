@@ -331,9 +331,19 @@
 
         <!-- ==================== 1. 每日行程 (ITINERARY) ==================== -->
         <section id="tab-itinerary" class="tab-content space-y-5">
-            <!-- 天數切換膠囊列 -->
-            <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1" id="day-selector">
-                <!-- JS 動態生成 Day 1 ~ Day 6 -->
+            <!-- 天數切換膠囊列 (含左右滑動按鈕 + 新增日期與行程按鈕) -->
+            <div class="flex items-center gap-2">
+                <button type="button" id="day-scroll-left" onclick="scrollDaySelector(-240)" class="shrink-0 w-9 h-11 rounded-2xl bg-[#FFFFFF] border border-[#EFE5DA] hover:bg-[#F3E9DC] text-[#765C4D] flex items-center justify-center shadow-2xs transition disabled:opacity-35 disabled:cursor-default" title="向左滑動查看前面天數" aria-label="向左滑動">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+
+                <div class="flex-1 flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1 scroll-smooth" id="day-selector" onscroll="updateDayScrollButtons()">
+                    <!-- JS 動態生成 Day 1 ~ Day 6 + 新增日期+行程按鈕 -->
+                </div>
+
+                <button type="button" id="day-scroll-right" onclick="scrollDaySelector(240)" class="shrink-0 w-9 h-11 rounded-2xl bg-[#FFFFFF] border border-[#EFE5DA] hover:bg-[#F3E9DC] text-[#765C4D] flex items-center justify-center shadow-2xs transition disabled:opacity-35 disabled:cursor-default" title="向右滑動查看更多天數" aria-label="向右滑動">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
             </div>
 
             <!-- 當日主題卡與自由編輯操作列 -->
@@ -936,6 +946,74 @@
         </div>
     </div>
 
+    <!-- 3.5 新增「日期 + 首個行程」Modal -->
+    <div id="new-day-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeNewDayModal()">
+        <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-lg w-full p-6 my-8 shadow-xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-black text-[#49382F]">✿ 新增日期與行程</h3>
+                <button onclick="closeNewDayModal()" class="w-8 h-8 rounded-full bg-[#F3E9DC] text-[#765C4D] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveNewDayForm(event)" class="space-y-3.5">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">日期 *</label>
+                        <input type="text" id="new-day-date" required placeholder="例如：06/11 (五)" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">膠囊短標題 *</label>
+                        <input type="text" id="new-day-short-title" required placeholder="例如：機張海岸" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">當日主題標題 *</label>
+                    <input type="text" id="new-day-title" required placeholder="例如：Day 7｜機張海景咖啡與海岸散步" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">當日行程簡介</label>
+                    <input type="text" id="new-day-summary" placeholder="簡短描述這一天的亮點..." class="w-full px-3.5 py-2.5 cream-input text-sm">
+                </div>
+
+                <!-- 可同時新增該天的第一個行程 -->
+                <div class="p-3.5 rounded-2xl bg-[#F3E9DC]/65 border border-[#EFE5DA] space-y-2.5">
+                    <div class="text-xs font-black text-[#765C4D] flex items-center gap-1.5">
+                        <i class="fa-solid fa-location-dot"></i> 同步新增這天的第一個行程（選填）
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-bold text-[#765C4D] mb-1">時間</label>
+                            <input type="text" id="new-day-item-time" placeholder="例如：10:00" class="w-full px-3 py-2 bg-[#FFFFFF] border border-[#EFE5DA] rounded-xl text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-[#765C4D] mb-1">分類標籤</label>
+                            <select id="new-day-item-tag" class="w-full px-3 py-2 bg-[#FFFFFF] border border-[#EFE5DA] rounded-xl text-xs">
+                                <option value="景點">景點</option>
+                                <option value="美食">美食</option>
+                                <option value="咖啡">咖啡</option>
+                                <option value="交通">交通</option>
+                                <option value="購物">購物</option>
+                                <option value="體驗">體驗</option>
+                                <option value="住宿">住宿</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-[#765C4D] mb-1">行程標題</label>
+                        <input type="text" id="new-day-item-title" placeholder="輸入地點或餐廳名稱（留空則僅建立空日程）" class="w-full px-3 py-2 bg-[#FFFFFF] border border-[#EFE5DA] rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-[#765C4D] mb-1">韓文地標（導航用）</label>
+                        <input type="text" id="new-day-item-ko" placeholder="例如：해운대해수욕장" class="w-full px-3 py-2 bg-[#FFFFFF] border border-[#EFE5DA] rounded-xl text-xs">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeNewDayModal()" class="px-4 py-2.5 rounded-2xl btn-cream-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-2xl btn-cream-primary text-xs font-bold">建立日期與行程</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- 4. 新增 / 編輯「航班」Modal -->
     <div id="flight-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeFlightModal()">
         <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-md w-full p-6 shadow-xl">
@@ -1368,6 +1446,9 @@
             const targetBtn = document.getElementById(`nav-${tabName}`);
             if (targetSection) targetSection.classList.remove('hidden');
             if (targetBtn) targetBtn.classList.add('active');
+            if (tabName === 'itinerary') {
+                setTimeout(updateDayScrollButtons, 50);
+            }
         }
 
         // 確認視窗邏輯
@@ -1392,10 +1473,28 @@
             localStorage.setItem('busan2027_itinerary', JSON.stringify(itineraryData));
         }
 
+        function scrollDaySelector(offset) {
+            const container = document.getElementById('day-selector');
+            if (!container) return;
+            container.scrollBy({ left: offset, behavior: 'smooth' });
+            setTimeout(updateDayScrollButtons, 320);
+        }
+
+        function updateDayScrollButtons() {
+            const container = document.getElementById('day-selector');
+            const leftBtn = document.getElementById('day-scroll-left');
+            const rightBtn = document.getElementById('day-scroll-right');
+            if (!container || !leftBtn || !rightBtn) return;
+
+            const maxScrollLeft = container.scrollWidth - container.clientWidth;
+            leftBtn.disabled = container.scrollLeft <= 2;
+            rightBtn.disabled = maxScrollLeft <= 2 || container.scrollLeft >= maxScrollLeft - 2;
+        }
+
         function renderDaySelector() {
             const container = document.getElementById('day-selector');
             container.innerHTML = itineraryData.map(d => `
-                <div class="day-pill shrink-0 px-3.5 py-2 rounded-2xl flex items-center gap-2 cursor-pointer ${d.day === currentDay ? 'active' : ''}" onclick="selectDay(${d.day})">
+                <div id="day-pill-${d.day}" class="day-pill shrink-0 px-3.5 py-2 rounded-2xl flex items-center gap-2 cursor-pointer ${d.day === currentDay ? 'active' : ''}" onclick="selectDay(${d.day})">
                     <div class="text-left">
                         <div class="text-[11px] font-bold opacity-75">Day ${d.day} · ${d.date}</div>
                         <div class="text-xs sm:text-sm font-black">${d.shortTitle}</div>
@@ -1405,16 +1504,22 @@
                     </button>
                 </div>
             `).join('') + `
-                <button type="button" onclick="addNewTripDay()" class="shrink-0 px-3.5 py-2.5 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1 border border-dashed border-[#B99A83]" title="新增一天行程">
-                    <i class="fa-solid fa-plus"></i> 加一天
+                <button type="button" onclick="openNewDayModal()" class="shrink-0 px-3.5 py-2.5 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1.5 border border-dashed border-[#B99A83]" title="新增日期與行程">
+                    <i class="fa-solid fa-plus"></i> 新增日期+行程
                 </button>
             `;
+            setTimeout(updateDayScrollButtons, 60);
         }
 
         function selectDay(dayNum) {
             currentDay = dayNum;
             renderDaySelector();
             renderDayContent(dayNum);
+            const activePill = document.getElementById(`day-pill-${dayNum}`);
+            if (activePill) {
+                activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                setTimeout(updateDayScrollButtons, 320);
+            }
         }
 
         function renderDayContent(dayNum) {
@@ -1686,19 +1791,60 @@
             });
         }
 
-        function addNewTripDay() {
+        function openNewDayModal() {
             const nextDayNum = itineraryData.length + 1;
+            const defaultDate = `06/${String(4 + nextDayNum).padStart(2, '0')}`;
+            document.getElementById('new-day-date').value = defaultDate;
+            document.getElementById('new-day-short-title').value = '自由探索';
+            document.getElementById('new-day-title').value = `Day ${nextDayNum}｜釜山自由探索行程`;
+            document.getElementById('new-day-summary').value = '';
+            document.getElementById('new-day-item-time').value = '10:00';
+            document.getElementById('new-day-item-tag').value = '景點';
+            document.getElementById('new-day-item-title').value = '';
+            document.getElementById('new-day-item-ko').value = '';
+            document.getElementById('new-day-modal').classList.remove('hidden');
+        }
+
+        function closeNewDayModal() {
+            document.getElementById('new-day-modal').classList.add('hidden');
+        }
+
+        function saveNewDayForm(e) {
+            e.preventDefault();
+            const nextDayNum = itineraryData.length + 1;
+            const dateStr = document.getElementById('new-day-date').value.trim();
+            const shortTitleStr = document.getElementById('new-day-short-title').value.trim();
+            const titleStr = document.getElementById('new-day-title').value.trim();
+            const summaryStr = document.getElementById('new-day-summary').value.trim();
+
+            const firstItemTitle = document.getElementById('new-day-item-title').value.trim();
+            const firstItems = [];
+            if (firstItemTitle) {
+                firstItems.push({
+                    id: `d${nextDayNum}-${Date.now()}`,
+                    time: document.getElementById('new-day-item-time').value.trim() || '10:00',
+                    tag: document.getElementById('new-day-item-tag').value,
+                    title: firstItemTitle,
+                    ko: document.getElementById('new-day-item-ko').value.trim(),
+                    cost: '',
+                    desc: '',
+                    tip: '',
+                    photo: ''
+                });
+            }
+
             itineraryData.push({
                 day: nextDayNum,
-                date: `06/${String(4 + nextDayNum).padStart(2, '0')}`,
-                shortTitle: '自由探索',
-                title: `Day ${nextDayNum}｜釜山自由探索行程`,
-                summary: '點擊右上角「編輯日期與主題」自訂這一天的主題與簡介。',
-                items: []
+                date: dateStr,
+                shortTitle: shortTitleStr,
+                title: titleStr,
+                summary: summaryStr,
+                items: firstItems
             });
             saveItineraryToStorage();
+            closeNewDayModal();
             selectDay(nextDayNum);
-            showToast(`已新增 Day ${nextDayNum} ✿`);
+            showToast(`已新增 Day ${nextDayNum} (${dateStr}) ✿`);
         }
 
         function deleteCurrentDay() {
@@ -2742,6 +2888,7 @@
             renderChecklist();
             renderMembersAndSplitUI();
             renderExpenses();
+            window.addEventListener('resize', updateDayScrollButtons);
         });
     </script>
 </body>
