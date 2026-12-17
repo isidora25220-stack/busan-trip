@@ -43,7 +43,7 @@
 
     header {
       background: linear-gradient(135deg, var(--surface-alt) 0%, var(--pink) 100%);
-      padding: 18px 16px 14px;
+      padding: 16px 14px 12px;
       border-bottom-left-radius: 24px;
       border-bottom-right-radius: 24px;
       box-shadow: var(--shadow);
@@ -61,13 +61,13 @@
 
     h1 {
       margin: 0;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       color: var(--brown);
       letter-spacing: 0.5px;
     }
 
     .subtitle {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--brown-light);
       margin-top: 4px;
       display: flex;
@@ -80,35 +80,38 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--brown);
       border: 1px solid var(--border);
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .header-actions {
       display: flex;
-      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
       align-items: center;
       flex-shrink: 0;
+      max-width: 140px;
     }
 
     .badge-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .badge {
       background: rgba(255, 255, 255, 0.82);
       color: var(--brown);
-      font-size: 0.72rem;
-      padding: 4px 10px;
+      font-size: 0.7rem;
+      padding: 3px 9px;
       border-radius: 999px;
       font-weight: 600;
     }
@@ -167,9 +170,9 @@
       display: inline-block;
       background: var(--pass-bg);
       color: var(--pass-text);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 8px;
       margin-top: 4px;
       border: 1px solid #D8C7EB;
@@ -268,7 +271,7 @@
     .timeline-item {
       display: flex;
       gap: 10px;
-      padding: 10px 0;
+      padding: 12px 0;
       border-bottom: 1px dashed var(--border);
       align-items: flex-start;
     }
@@ -280,11 +283,11 @@
     .time-pill {
       background: var(--surface-alt);
       color: var(--brown);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 4px 7px;
       border-radius: 10px;
-      min-width: 78px;
+      min-width: 76px;
       text-align: center;
       flex-shrink: 0;
     }
@@ -294,6 +297,74 @@
       font-size: 0.92rem;
     }
 
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .action-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--brown);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .action-chip.naver {
+      background: #EAF6ED;
+      border-color: #B7E1C1;
+      color: #1B7A37;
+    }
+
+    .photo-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .photo-thumb-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+    }
+
+    .photo-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .photo-del-btn {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: #B45C5C;
+      color: #FFF;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .tip-box {
       background: var(--sage);
       border-radius: 14px;
@@ -301,6 +372,52 @@
       font-size: 0.85rem;
       color: #3D4E38;
       margin-top: 10px;
+    }
+
+    /* Transit Legend Cards */
+    .transit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .transit-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .transit-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      color: #FFF;
+      font-size: 0.9rem;
+    }
+
+    .transit-info {
+      flex: 1;
+    }
+
+    .transit-name {
+      font-weight: 700;
+      color: var(--brown);
+      font-size: 0.94rem;
+    }
+
+    .transit-desc {
+      font-size: 0.82rem;
+      color: var(--brown-light);
+      margin-top: 2px;
     }
 
     .btn {
@@ -320,14 +437,14 @@
     }
 
     .btn-outline {
-      background: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.78);
       color: var(--brown);
       border: 1px solid var(--brown);
     }
 
     .btn-sm {
-      padding: 4px 9px;
-      font-size: 0.74rem;
+      padding: 4px 8px;
+      font-size: 0.7rem;
       border-radius: 8px;
     }
 
@@ -499,10 +616,10 @@
       font-size: 0.88rem;
     }
 
-    .pin-overlay {
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(74, 57, 49, 0.55);
+      background: rgba(74, 57, 49, 0.65);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -511,18 +628,25 @@
       padding: 20px;
     }
 
-    .pin-overlay.show {
+    .modal-overlay.show {
       display: flex;
     }
 
-    .pin-box {
+    .modal-box {
       background: var(--surface);
       border-radius: 22px;
       padding: 22px;
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.35);
     }
 
     nav.bottom-nav {
@@ -535,7 +659,7 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+      padding: 8px 2px calc(8px + env(safe-area-inset-bottom));
       z-index: 30;
     }
 
@@ -543,14 +667,14 @@
       background: none;
       border: none;
       color: var(--brown-light);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 4px 6px;
       border-radius: 12px;
     }
 
@@ -560,7 +684,7 @@
     }
 
     .nav-icon {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
     }
   </style>
 </head>
@@ -571,7 +695,7 @@
       <div>
         <h1>釜山六天五夜自由行</h1>
         <div class="subtitle">
-          <span>2027.06.05（六）－ 06.10（四）｜固定住宿西面</span>
+          <span>2027.06.05–06.10｜固定住宿西面</span>
           <button class="live-rate-pill" id="liveRateBadge" onclick="fetchLiveRate(true)" title="點擊更新即時匯率">
             💱 <span id="liveRateText">1 TWD ≈ 42 KRW</span>
           </button>
@@ -579,7 +703,11 @@
       </div>
       <div class="header-actions">
         <button class="btn btn-sm btn-outline" onclick="cycleFontSize()" id="fontBtn">字中</button>
-        <button class="btn btn-sm btn-outline" onclick="exportBackup()">備份</button>
+        <button class="btn btn-sm btn-outline" onclick="exportBackup()">匯出</button>
+        <label class="btn btn-sm btn-pink" style="cursor:pointer; margin:0;">
+          匯入
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        </label>
       </div>
     </div>
     <div class="badge-row">
@@ -593,7 +721,10 @@
     <!-- 1. 行程 -->
     <section id="tab-itinerary" class="tab-panel active">
       <div class="card">
-        <div class="card-title">住宿與航班資訊</div>
+        <div class="card-title">
+          <span>住宿與航班資訊</span>
+          <a class="action-chip naver" href="https://map.naver.com/p/search/18%20Hwangnyeong-daero%2017beon-gil%20Busan" target="_blank" rel="noopener">📍 導航飯店</a>
+        </div>
         <div class="info-grid">
           <div class="info-row">
             <span class="info-label">飯店名稱</span>
@@ -605,7 +736,7 @@
           </div>
           <div class="info-row">
             <span class="info-label">住宿晚數</span>
-            <span class="info-val">5 晚（固定西面，免換飯店）</span>
+            <span class="info-val">5 晚（固定西面，步行至凡內谷站）</span>
           </div>
         </div>
       </div>
@@ -619,12 +750,11 @@
       <div class="card" id="dayDetailCard"></div>
 
       <div class="card">
-        <div class="card-title">
-          <span>新增行程 / 新增日期</span>
-        </div>
+        <div class="card-title"><span>新增行程 / 新增日期</span></div>
         <div class="form-grid">
           <input type="text" id="newItemTime" placeholder="時間 (例: 14:00)" />
-          <input type="text" id="newItemText" placeholder="行程內容" />
+          <input type="text" id="newItemNaver" placeholder="Naver 地標關鍵字 (選填)" />
+          <input type="text" id="newItemText" class="form-full" placeholder="行程內容" />
           <button class="btn form-full" onclick="addTimelineItem()">新增至此日行程</button>
         </div>
         <div style="margin-top:10px; display:flex; gap:8px;">
@@ -634,12 +764,125 @@
       </div>
     </section>
 
-    <!-- 2. 必訂購清單 -->
+    <!-- 2. 交通圖對照 -->
+    <section id="tab-transit" class="tab-panel">
+      <div class="card card-sage">
+        <div class="card-title">釜山交通方式與路線圖對照</div>
+        <div style="font-size:0.84rem; color:#3D4E38;">
+          本趟行程以<strong>地鐵</strong>為主，每天皆從飯店步行約 5–8 分鐘至 <strong>凡內谷站（1 號線）</strong>出發。點擊下方圖例即可快速對照顏色與轉乘規則。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">大眾運輸色碼與圖示對照</div>
+        <div class="transit-grid">
+          <div class="transit-card">
+            <div class="transit-icon" style="background:#F06A00;">1號線</div>
+            <div class="transit-info">
+              <div class="transit-name">釜山地鐵 1 號線（橘線）</div>
+              <div class="transit-desc">經過：<strong>凡內谷站（飯店）</strong>、西面站（轉乘）、土城站（甘川洞）、札嘎其、南浦站。</div>
+            </div>
+          </div>
+
+          <div class="transit-card">
+            <div class="transit-icon" style="background:#00A84D;">2號線</div>
+            <div class="transit-info">
+              <div class="transit-name">釜山地鐵 2 號線（綠線）</div>
+              <div class="transit-desc">經過：沙上站（機場轉乘）、西面站、廣安站（廣安里）、民樂站、BEXCO（機張轉乘）、冬柏站、海雲台站、中洞站（尾浦 / CLUBD OASIS）。</div>
+            </div>
+          </div>
+
+          <div class="transit-card">
+            <div class="transit-icon" style="background:#8A4BAF;">輕軌</div>
+            <div class="transit-info">
+              <div class="transit-name">釜山金海輕軌（紫線）</div>
+              <div class="transit-desc">經過：<strong>金海機場站 ↔ 沙上站</strong>（轉 2 號線往西面）。</div>
+            </div>
+          </div>
+
+          <div class="transit-card">
+            <div class="transit-icon" style="background:#0066B3;">東海線</div>
+            <div class="transit-info">
+              <div class="transit-name">廣域電鐵東海線（藍線）</div>
+              <div class="transit-desc">經過：BEXCO 站轉乘 → <strong>奧西利亞站（海東龍宮寺）</strong> → <strong>機張站（機張市場）</strong>。</div>
+            </div>
+          </div>
+
+          <div class="transit-card">
+            <div class="transit-icon" style="background:#3B82F6;">🚌</div>
+            <div class="transit-info">
+              <div class="transit-name">市區公車／綠色社區巴士</div>
+              <div class="transit-desc">土城站 → 甘川洞文化村（小巴）、南浦站 → 太宗台、奧西利亞站 → 海東龍宮寺。</div>
+            </div>
+          </div>
+
+          <div class="transit-card">
+            <div class="transit-icon" style="background:#F59E0B;">🚕</div>
+            <div class="transit-info">
+              <div class="transit-name">計程車（Kakao T / Uber）</div>
+              <div class="transit-desc">若行李多或人潮擁擠、想省轉乘時間，直接打開 App 輸入飯店或地標即可叫車。</div>
+            </div>
+          </div>
+
+          <div class="transit-card">
+            <div class="transit-icon" style="background:#E11D48;">🚋</div>
+            <div class="transit-info">
+              <div class="transit-name">海雲台膠囊列車 / 海岸列車</div>
+              <div class="transit-desc">膠囊列車（Sky Capsule）需事先購票預約；海邊小火車（海岸列車）可用釜山 Pass 免費兌換。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">簡易轉乘路線示意圖</div>
+        <svg viewBox="0 0 360 220" width="100%" style="background:#FFFDFB; border-radius:14px; border:1px solid #E8DCD0;">
+          <!-- Line 2 Green -->
+          <line x1="30" y1="110" x2="330" y2="110" stroke="#00A84D" stroke-width="6" stroke-linecap="round"/>
+          <!-- Line 1 Orange -->
+          <line x1="120" y1="30" x2="120" y2="195" stroke="#F06A00" stroke-width="6" stroke-linecap="round"/>
+          <!-- Airport Purple -->
+          <line x1="50" y1="45" x2="50" y2="110" stroke="#8A4BAF" stroke-width="5" stroke-linecap="round"/>
+          <!-- Donghae Blue -->
+          <line x1="255" y1="35" x2="255" y2="110" stroke="#0066B3" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Nodes -->
+          <circle cx="50" cy="45" r="6" fill="#FFF" stroke="#8A4BAF" stroke-width="3"/>
+          <text x="60" y="49" font-size="11" fill="#4A3931" font-weight="bold">金海機場</text>
+
+          <circle cx="50" cy="110" r="7" fill="#FFF" stroke="#4A3931" stroke-width="3"/>
+          <text x="36" y="130" font-size="11" fill="#4A3931" font-weight="bold">沙上站</text>
+
+          <circle cx="120" cy="110" r="8" fill="#FFF" stroke="#4A3931" stroke-width="3"/>
+          <text x="128" y="99" font-size="12" fill="#765C4D" font-weight="bold">西面站(轉乘)</text>
+
+          <circle cx="120" cy="145" r="6" fill="#FFF" stroke="#F06A00" stroke-width="3"/>
+          <text x="130" y="149" font-size="11" fill="#D95300" font-weight="bold">凡內谷(飯店)</text>
+
+          <circle cx="120" cy="185" r="6" fill="#FFF" stroke="#F06A00" stroke-width="3"/>
+          <text x="130" y="189" font-size="11" fill="#4A3931">土城/札嘎其/南浦</text>
+
+          <circle cx="195" cy="110" r="6" fill="#FFF" stroke="#00A84D" stroke-width="3"/>
+          <text x="180" y="130" font-size="11" fill="#4A3931">廣安/民樂</text>
+
+          <circle cx="255" cy="110" r="7" fill="#FFF" stroke="#4A3931" stroke-width="3"/>
+          <text x="234" y="130" font-size="10" fill="#4A3931" font-weight="bold">BEXCO</text>
+
+          <circle cx="255" cy="40" r="6" fill="#FFF" stroke="#0066B3" stroke-width="3"/>
+          <text x="265" y="44" font-size="11" fill="#4A3931">機張 / 龍宮寺</text>
+
+          <circle cx="320" cy="110" r="6" fill="#FFF" stroke="#00A84D" stroke-width="3"/>
+          <text x="292" y="95" font-size="11" fill="#4A3931" font-weight="bold">海雲台/尾浦</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. 必訂購清單 -->
     <section id="tab-booking" class="tab-panel">
       <div class="card card-pink">
         <div class="card-title">行前必訂購與預約清單</div>
         <div style="font-size:0.84rem; color:var(--brown);">
-          凡是標註 <span class="pass-tag" style="margin:0;">釜山pass不需要購票，請確認pass的搭配方案</span> 的項目，皆已包含在 Visit Busan Pass 免費入場名單中，請直接確認 Pass 效期（限時型或數量型）即可！
+          凡是標註 <span class="pass-tag" style="margin:0;">釜山pass不需要購票，請確認pass的搭配方案</span> 的項目，皆已包含在 Visit Busan Pass 免費入場名單中，請直接確認 Pass 效期即可！
         </div>
       </div>
 
@@ -667,12 +910,12 @@
       </div>
     </section>
 
-    <!-- 3. 必吃美食 -->
+    <!-- 4. 必吃美食 -->
     <section id="tab-food" class="tab-panel">
       <div id="foodContainer"></div>
     </section>
 
-    <!-- 4. 翻譯救援 -->
+    <!-- 5. 翻譯救援 -->
     <section id="tab-rescue" class="tab-panel">
       <div class="card card-sage">
         <div class="card-title">緊急聯絡與救援</div>
@@ -713,7 +956,7 @@
       </div>
     </section>
 
-    <!-- 5. 記帳分帳（受 4 碼 PIN 保護） -->
+    <!-- 6. 記帳分帳（受 4 碼 PIN 保護） -->
     <section id="tab-expense" class="tab-panel">
       <div class="card">
         <div class="card-title">
@@ -767,9 +1010,17 @@
     </section>
   </main>
 
+  <!-- Hidden file input for per-item photo upload -->
+  <input type="file" id="photoUploadInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
+
+  <!-- Lightbox Modal -->
+  <div class="modal-overlay" id="lightboxModal" onclick="this.classList.remove('show')">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="照片預覽" />
+  </div>
+
   <!-- 4-digit PIN Modal -->
-  <div class="pin-overlay" id="pinModal">
-    <div class="pin-box">
+  <div class="modal-overlay" id="pinModal">
+    <div class="modal-box">
       <h3 style="margin:0 0 6px; color:var(--brown);">請輸入 4 碼 PIN 密碼</h3>
       <div style="font-size:0.8rem; color:var(--brown-light); margin-bottom:12px;">記帳與分帳分頁已鎖定（預設：0605）</div>
       <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="••••" style="text-align:center; font-size:1.4rem; letter-spacing:8px; margin-bottom:10px;" />
@@ -785,6 +1036,9 @@
     <button class="nav-btn active" onclick="switchTab('itinerary', this)">
       <span class="nav-icon">🗓️</span><span>行程</span>
     </button>
+    <button class="nav-btn" onclick="switchTab('transit', this)">
+      <span class="nav-icon">🚇</span><span>交通</span>
+    </button>
     <button class="nav-btn" onclick="switchTab('booking', this)">
       <span class="nav-icon">🎫</span><span>必訂購</span>
     </button>
@@ -792,15 +1046,15 @@
       <span class="nav-icon">🦀</span><span>美食</span>
     </button>
     <button class="nav-btn" onclick="switchTab('rescue', this)">
-      <span class="nav-icon">🗣️</span><span>翻譯救援</span>
+      <span class="nav-icon">🗣️</span><span>救援</span>
     </button>
     <button class="nav-btn" onclick="requestExpenseTab(this)">
-      <span class="nav-icon">🔒</span><span>記帳分帳</span>
+      <span class="nav-icon">🔒</span><span>分帳</span>
     </button>
   </nav>
 
   <script>
-    const STORAGE_KEY = 'busan_trip_2027_v5';
+    const STORAGE_KEY = 'busan_trip_2027_v6';
     const FONT_SIZES = [
       { label: '字小', size: '13.5px' },
       { label: '字中', size: '15px' },
@@ -818,56 +1072,56 @@
           title: '抵達釜山・西面商圈・廣安里無人機秀',
           tip: '全程以地鐵移動，住宿飯店步行至凡內谷站（1 號線）約 5–8 分鐘。固定無人機秀不等於煙火秀，場次待 2027 官方公告確認。',
           items: [
-            { time: '06:15', text: '台北起飛' },
-            { time: '09:30', text: '抵達釜山金海國際機場' },
-            { time: '10:30–11:20', text: '前往西面飯店寄放行李｜🚇 機場站(輕軌) → 沙上(轉2號線) → 西面(轉1號線) → 凡內谷站 → 步行（約 40–50 分）' },
-            { time: '11:30–12:30', text: '飯店附近休息、整理隨身物品' },
-            { time: '12:30–14:00', text: '西面午餐｜🚇 步行至凡內谷站 → 1號線1站至西面站（約 10 分，或直接步行約 15 分）' },
-            { time: '14:00–16:30', text: '西面商圈逛街、咖啡廳' },
-            { time: '16:30–17:30', text: '回飯店休息、整理｜🚇 西面站 → 凡內谷站 → 步行（約 10–15 分）' },
-            { time: '17:30–18:10', text: '前往廣安里｜🚇 步行至凡內谷站 → 1號線至西面(轉2號線) → 廣安站 → 步行至沙灘（約 35–40 分）' },
-            { time: '18:10–19:10', text: '廣安里海邊晚餐' },
-            { time: '19:10–20:00', text: '沙灘散步、尋找觀賞位置' },
-            { time: '20:00', text: '廣安里無人機燈光秀（待 2027 官方公告）' },
-            { time: '20:30–21:30', text: '廣安大橋夜景、海邊拍照' },
-            { time: '21:30 後', text: '返回西面飯店｜🚇 廣安站(2號線) → 西面(轉1號線) → 凡內谷站 → 步行（約 35–40 分）' }
+            { time: '06:15', text: '台北起飛', naver: '台北桃園機場', photos: [] },
+            { time: '09:30', text: '抵達釜山金海國際機場', naver: '김해국제공항', photos: [] },
+            { time: '10:30–11:20', text: '前往西面飯店寄放行李｜🚇 機場站(輕軌) → 沙上(轉2號線) → 西面(轉1號線) → 凡內谷站 → 步行（約 40–50 分）', naver: '18 Hwangnyeong-daero 17beon-gil Busan', photos: [] },
+            { time: '11:30–12:30', text: '飯店附近休息、整理隨身物品', naver: '범내골역', photos: [] },
+            { time: '12:30–14:00', text: '西面午餐｜🚇 凡內谷站 → 1號線1站至西面站（約 10 分）', naver: '서면역', photos: [] },
+            { time: '14:00–16:30', text: '西面商圈逛街、咖啡廳', naver: '전포카페거리', photos: [] },
+            { time: '16:30–17:30', text: '回飯店休息、整理｜🚇 西面站 → 凡內谷站 → 步行（約 10–15 分）', naver: '범내골역', photos: [] },
+            { time: '17:30–18:10', text: '前往廣安里｜🚇 凡內谷站 → 西面(轉2號線) → 廣安站 → 步行至沙灘（約 35–40 分）', naver: '광안리해수욕장', photos: [] },
+            { time: '18:10–19:10', text: '廣安里海邊晚餐', naver: '광안리해수욕장', photos: [] },
+            { time: '19:10–20:00', text: '沙灘散步、尋找觀賞位置', naver: '광안리해수욕장', photos: [] },
+            { time: '20:00', text: '廣安里無人機燈光秀（待 2027 官方公告）', naver: '광안리해수욕장', photos: [] },
+            { time: '20:30–21:30', text: '廣安大橋夜景、海邊拍照', naver: '광안대교', photos: [] },
+            { time: '21:30 後', text: '返回西面飯店｜🚇 廣安站(2號線) → 西面(轉1號線) → 凡內谷站（約 35–40 分）', naver: '범내골역', photos: [] }
           ]
         },
         {
           label: 'Day 2｜6/6 (日)',
           title: '甘川文化村(手翻書)・太宗台・札嘎其市場・南浦洞',
-          tip: '此日為地鐵＋公車接駁，預留轉乘與等車時間；甘川洞文化村手翻書體驗（Flipbook Studio）與太宗台 Danubi 小火車皆包含在釜山 Pass 免費名單內，出發前確認營運狀態。',
+          tip: '甘川洞文化村手翻書體驗（Flipbook Studio）與太宗台 Danubi 小火車皆包含在釜山 Pass 免費名單內，出發前確認營運狀態。',
           items: [
-            { time: '08:00–09:00', text: '飯店早餐' },
-            { time: '09:00–09:45', text: '前往甘川文化村｜🚇 步行至凡內谷站 → 1號線至土城站（約 25–30 分）→ 轉公車/步行上山（約 15 分，總計約 40–45 分）' },
-            { time: '09:45–11:15', text: '甘川文化村、小王子拍照點、彩色階梯、Stamp Tour' },
-            { time: '11:15–12:00', text: '甘川洞文化村：手翻書體驗（Flipbook Studio）', pass: true },
-            { time: '12:00–13:00', text: '午餐（甘川文化村周邊）' },
-            { time: '13:00–14:00', text: '前往太宗台｜🚇 公車回土城站 → 1號線至南浦站（約 10 分）→ 轉公車至太宗台（約 30–35 分，總計約 45–55 分）' },
-            { time: '14:00–16:30', text: '太宗台、Danubi 小火車、燈塔及海岸景觀', pass: true },
-            { time: '16:30–17:10', text: '前往南浦洞/札嘎其市場｜🚌 公車回南浦站/札嘎其站（約 30–35 分）' },
-            { time: '17:30–19:00', text: '札嘎其市場海鮮晚餐' },
-            { time: '19:00–20:30', text: '光復路商圈、BIFF 廣場逛街（札嘎其站步行約 5–10 分）' },
-            { time: '20:30 後', text: '返回西面飯店｜🚇 南浦/札嘎其站(1號線) → 凡內谷站 → 步行（約 25–30 分）' }
+            { time: '08:00–09:00', text: '飯店早餐', naver: '범내골역', photos: [] },
+            { time: '09:00–09:45', text: '前往甘川文化村｜🚇 凡內谷站 → 1號線至土城站 → 轉公車（約 40–45 分）', naver: '감천문화마을', photos: [] },
+            { time: '09:45–11:15', text: '甘川文化村、小王子拍照點、彩色階梯、Stamp Tour', naver: '감천문화마을', photos: [] },
+            { time: '11:15–12:00', text: '甘川洞文化村：手翻書體驗（Flipbook Studio）', pass: true, naver: '감천문화마을', photos: [] },
+            { time: '12:00–13:00', text: '午餐（甘川文化村周邊）', naver: '감천문화마을', photos: [] },
+            { time: '13:00–14:00', text: '前往太宗台｜🚇 公車回土城站 → 1號線至南浦站 → 轉公車（約 45–55 分）', naver: '태종대', photos: [] },
+            { time: '14:00–16:30', text: '太宗台、Danubi 小火車、燈塔及海岸景觀', pass: true, naver: '태종대 다누비열차', photos: [] },
+            { time: '16:30–17:10', text: '前往南浦洞/札嘎其市場｜🚌 公車回南浦站/札嘎其站（約 30–35 分）', naver: '자갈치시장', photos: [] },
+            { time: '17:30–19:00', text: '札嘎其市場海鮮晚餐', naver: '자갈치시장', photos: [] },
+            { time: '19:00–20:30', text: '光復路商圈、BIFF 廣場逛街', naver: 'BIFF광장', photos: [] },
+            { time: '20:30 後', text: '返回西面飯店｜🚇 南浦/札嘎其站(1號線) → 凡內谷站（約 25–30 分）', naver: '범내골역', photos: [] }
           ]
         },
         {
           label: 'Day 3｜6/7 (一)',
           title: '海雲台藍線公園・青沙浦・海雲台夜景',
-          tip: 'DIART coffee 土耳其蜂蜜乳酪麵包約 13:00 售完，建議抵達青沙浦後先買再吃八道海帶！膠囊列車需事先預約（不含釜山 Pass），回程海岸列車可用釜山 Pass 兌換。',
+          tip: 'DIART coffee 土耳其蜂蜜乳酪麵包約 13:00 售完，建議抵達青沙浦後先買再吃八道海帶！膠囊列車需事先預約，回程海岸列車可用釜山 Pass 兌換。',
           items: [
-            { time: '08:00–09:00', text: '早餐' },
-            { time: '09:00–09:55', text: '前往海雲台尾浦站｜🚇 步行至凡內谷站 → 1號線至西面(轉2號線) → 海雲台/中洞站 → 步行/轉乘至尾浦站（約 45–55 分）' },
-            { time: '10:00–11:00', text: '海雲台膠囊列車（Sky Capsule）：尾浦 → 青沙浦（需事先預約購票）' },
-            { time: '11:00–11:45', text: '青沙浦燈塔、海岸拍照（小鎌倉平交道）' },
-            { time: '11:45–12:00', text: 'DIART coffee (THE ART) 買土耳其蜂蜜乳酪麵包外帶（⚠️ 約 13:00 售完，先買！）' },
-            { time: '12:00–13:00', text: '午餐：八道海帶青沙浦店（步行約 5–10 分）' },
-            { time: '13:00–13:30', text: '搭乘海雲台海邊小火車（海岸列車）返回尾浦', pass: true },
-            { time: '13:30–15:00', text: '海雲台海水浴場散步（尾浦站步行約 10–15 分）' },
-            { time: '15:00–17:00', text: 'SEA LIFE 釜山水族館（海水浴場內，步行約 5 分）' },
-            { time: '17:00–18:30', text: '晚餐：釜山 森多真足餐廳（吃豬腳）｜🚇 海雲台站出發（依分店位置，步行＋地鐵預估約 15–35 分）' },
-            { time: '19:00–20:30', text: 'The Bay 101 夜景（海雲台站/冬柏站步行約 15–20 分）' },
-            { time: '20:30 後', text: '返回西面飯店｜🚇 冬柏/海雲台站(2號線) → 西面(轉1號線) → 凡內谷站 → 步行（約 40–50 分）' }
+            { time: '08:00–09:00', text: '早餐', naver: '범내골역', photos: [] },
+            { time: '09:00–09:55', text: '前往海雲台尾浦站｜🚇 凡內谷站 → 西面(轉2號線) → 海雲台/中洞站 → 尾浦（約 45–55 分）', naver: '해운대블루라인파크 미포정거장', photos: [] },
+            { time: '10:00–11:00', text: '海雲台膠囊列車（Sky Capsule）：尾浦 → 青沙浦（需事先預約購票）', naver: '해운대블루라인파크 미포정거장', photos: [] },
+            { time: '11:00–11:45', text: '青沙浦燈塔、海岸拍照（小鎌倉平交道）', naver: '청사포 쌍둥이등대', photos: [] },
+            { time: '11:45–12:00', text: 'DIART coffee (THE ART) 買土耳其蜂蜜乳酪麵包外帶（⚠️ 約 13:00 售完）', naver: 'DIART coffee 청사포', photos: [] },
+            { time: '12:00–13:00', text: '午餐：八道海帶青沙浦店（步行約 5–10 分）', naver: '팔도미역 청사포', photos: [] },
+            { time: '13:00–13:30', text: '搭乘海雲台海邊小火車（海岸列車）返回尾浦', pass: true, naver: '해운대블루라인파크 청사포정거장', photos: [] },
+            { time: '13:30–15:00', text: '海雲台海水浴場散步（尾浦站步行約 10–15 分）', naver: '해운대해수욕장', photos: [] },
+            { time: '15:00–17:00', text: 'SEA LIFE 釜山水族館（海水浴場內，步行約 5 分）', naver: '씨라이프 부산아쿠아리움', photos: [] },
+            { time: '17:00–18:30', text: '晚餐：釜山 森多真足餐廳（吃豬腳）', naver: '부산 족발', photos: [] },
+            { time: '19:00–20:30', text: 'The Bay 101 夜景（海雲台站/冬柏站步行約 15–20 分）', naver: '더베이101', photos: [] },
+            { time: '20:30 後', text: '返回西面飯店｜🚇 冬柏/海雲台站(2號線) → 西面(轉1號線) → 凡內谷站（約 40–50 分）', naver: '범내골역', photos: [] }
           ]
         },
         {
@@ -875,16 +1129,16 @@
           title: 'CLUBD OASIS 海景水上樂園・溫泉・民樂海鮮',
           tip: '先完成水上樂園與水療活動，再搭地鐵前往民樂用餐，避免濕身後長時間吹風。',
           items: [
-            { time: '08:30–09:30', text: '早餐' },
-            { time: '09:30–10:25', text: '前往海雲台 CLUBD OASIS｜🚇 步行至凡內谷站 → 1號線至西面(轉2號線) → 中洞/海雲台站 → 步行（約 45–55 分）', pass: true },
-            { time: '10:30–13:00', text: '水上樂園、海景泳池' },
-            { time: '13:00–14:00', text: '園區內午餐' },
-            { time: '14:00–16:00', text: '溫泉、海景泡湯' },
-            { time: '16:00–17:30', text: '汗蒸幕、休息' },
-            { time: '17:30–18:10', text: '前往民樂水產市場｜🚇 中洞/海雲台站(2號線) → 民樂站 → 步行（約 25–35 分）' },
-            { time: '18:30–20:00', text: '海鮮晚餐' },
-            { time: '20:00–20:30', text: '民樂海邊散步' },
-            { time: '20:30 後', text: '返回西面飯店｜🚇 民樂站(2號線) → 西面(轉1號線) → 凡內谷站 → 步行（約 35–45 分）' }
+            { time: '08:30–09:30', text: '早餐', naver: '범내골역', photos: [] },
+            { time: '09:30–10:25', text: '前往海雲台 CLUBD OASIS｜🚇 凡內谷站 → 西面(轉2號線) → 中洞/海雲台站（約 45–55 分）', pass: true, naver: '클럽디오아시스', photos: [] },
+            { time: '10:30–13:00', text: '水上樂園、海景泳池', naver: '클럽디오아시스', photos: [] },
+            { time: '13:00–14:00', text: '園區內午餐', naver: '클럽디오아시스', photos: [] },
+            { time: '14:00–16:00', text: '溫泉、海景泡湯', naver: '클럽디오아시스', photos: [] },
+            { time: '16:00–17:30', text: '汗蒸幕、休息', naver: '클럽디오아시스', photos: [] },
+            { time: '17:30–18:10', text: '前往民樂水產市場｜🚇 中洞/海雲台站(2號線) → 民樂站（約 25–35 分）', naver: '민락회센터', photos: [] },
+            { time: '18:30–20:00', text: '海鮮晚餐', naver: '민락회센터', photos: [] },
+            { time: '20:00–20:30', text: '民樂海邊散步', naver: '민락수변공원', photos: [] },
+            { time: '20:30 後', text: '返回西面飯店｜🚇 民樂站(2號線) → 西面(轉1號線) → 凡內谷站（約 35–45 分）', naver: '범내골역', photos: [] }
           ]
         },
         {
@@ -892,15 +1146,15 @@
           title: '機張市場・海東龍宮寺・西面韓式烤肉',
           tip: '機張線距離市區較遠，地鐵轉乘東海線需預留較充裕的交通時間。',
           items: [
-            { time: '08:00–09:00', text: '早餐' },
-            { time: '09:00–10:15', text: '前往機張｜🚇 步行至凡內谷站 → 1號線至西面(轉2號線) → BEXCO(轉東海線) → 機張站 → 步行（約 65–75 分）' },
-            { time: '10:15–11:30', text: '機張市場、海鮮早午餐（松葉蟹）' },
-            { time: '11:30–12:00', text: '前往海東龍宮寺｜🚇 機張站(東海線) → 奧西利亞站（約 5 分）→ 轉公車/步行（約 15–20 分，總計約 25–30 分）' },
-            { time: '12:00–14:00', text: '海東龍宮寺參觀、拍照、祈福' },
-            { time: '14:00–15:20', text: '返回西面｜🚇 奧西利亞站(東海線) → BEXCO(轉2號線) → 西面站（約 60–75 分）' },
-            { time: '15:30–17:30', text: '西面自由活動、咖啡廳' },
-            { time: '18:00–20:00', text: '韓式烤肉吃到飽' },
-            { time: '20:00 後', text: '西面商圈逛街、返回飯店｜🚇 西面站(1號線) → 凡內谷站 → 步行（約 10–15 分）' }
+            { time: '08:00–09:00', text: '早餐', naver: '범내골역', photos: [] },
+            { time: '09:00–10:15', text: '前往機張｜🚇 凡內谷站 → 西面(轉2號線) → BEXCO(轉東海線) → 機張站（約 65–75 分）', naver: '기장시장', photos: [] },
+            { time: '10:15–11:30', text: '機張市場、海鮮早午餐（松葉蟹）', naver: '기장시장', photos: [] },
+            { time: '11:30–12:00', text: '前往海東龍宮寺｜🚇 機張站(東海線) → 奧西利亞站 → 公車（約 25–30 分）', naver: '해동용궁사', photos: [] },
+            { time: '12:00–14:00', text: '海東龍宮寺參觀、拍照、祈福', naver: '해동용궁사', photos: [] },
+            { time: '14:00–15:20', text: '返回西面｜🚇 奧西利亞站(東海線) → BEXCO(轉2號線) → 西面站（約 60–75 分）', naver: '서면역', photos: [] },
+            { time: '15:30–17:30', text: '西面自由活動、咖啡廳', naver: '전포카페거리', photos: [] },
+            { time: '18:00–20:00', text: '韓式烤肉吃到飽', naver: '서면역', photos: [] },
+            { time: '20:00 後', text: '西面商圈逛街、返回飯店｜🚇 西面站 → 凡內谷站（約 10–15 分）', naver: '범내골역', photos: [] }
           ]
         },
         {
@@ -908,15 +1162,15 @@
           title: '西面最後採購・退房・返台',
           tip: '建議預留足夠機場交通與報到時間；搭地鐵＋輕軌請注意尖峰人潮與行李搬運。',
           items: [
-            { time: '08:30–09:30', text: '早餐' },
-            { time: '09:30–10:30', text: '整理行李、退房並寄放行李' },
-            { time: '10:30–12:00', text: '西面商圈最後採購｜🚇 步行至凡內谷站 → 西面站（約 10 分，或步行約 15 分）' },
-            { time: '12:00–13:00', text: '午餐（西面商圈）' },
-            { time: '13:00–14:30', text: '咖啡廳、自由活動' },
-            { time: '14:30–15:00', text: '返回飯店領取行李｜🚇 西面站 → 凡內谷站 → 步行（約 10–15 分）' },
-            { time: '15:30–16:30', text: '前往金海國際機場｜🚇 步行至凡內谷站 → 1號線至西面(轉2號線) → 沙上(轉輕軌) → 機場站（約 45–55 分）' },
-            { time: '17:00–18:00', text: '機場報到、行李托運' },
-            { time: '20:05', text: '釜山起飛 → 21:30 抵達台北' }
+            { time: '08:30–09:30', text: '早餐', naver: '범내골역', photos: [] },
+            { time: '09:30–10:30', text: '整理行李、退房並寄放行李', naver: '범내골역', photos: [] },
+            { time: '10:30–12:00', text: '西面商圈最後採購｜🚇 凡內谷站 → 西面站（約 10 分）', naver: '서면역', photos: [] },
+            { time: '12:00–13:00', text: '午餐（西面商圈）', naver: '서면역', photos: [] },
+            { time: '13:00–14:30', text: '咖啡廳、自由活動', naver: '전포카페거리', photos: [] },
+            { time: '14:30–15:00', text: '返回飯店領取行李｜🚇 西面站 → 凡內谷站（約 10–15 分）', naver: '범내골역', photos: [] },
+            { time: '15:30–16:30', text: '前往金海國際機場｜🚇 凡內谷站 → 西面(轉2號線) → 沙上(轉輕軌) → 機場站（約 45–55 分）', naver: '김해국제공항', photos: [] },
+            { time: '17:00–18:00', text: '機場報到、行李托運', naver: '김해국제공항', photos: [] },
+            { time: '20:05', text: '釜山起飛 → 21:30 抵達台北', naver: '台北桃園機場', photos: [] }
           ]
         }
       ],
@@ -953,12 +1207,8 @@
               { label: 'Trip.com', url: 'https://tw.trip.com/global-search/searchlist/search/?keyword=%E6%B5%B7%E9%9B%B2%E5%8F%B0%E8%97%8D%E7%B7%9A%E5%85%AC%E5%9C%92' }
             ]
           },
-          {
-            id: 't2', text: '海雲台海邊小火車／海岸列車（青沙浦 → 尾浦）', done: false, pass: true
-          },
-          {
-            id: 't3', text: 'CLUBD OASIS 門票（確認含水上樂園+溫泉+汗蒸幕）', done: false, pass: true
-          },
+          { id: 't2', text: '海雲台海邊小火車／海岸列車（青沙浦 → 尾浦）', done: false, pass: true },
+          { id: 't3', text: 'CLUBD OASIS 門票（確認含水上樂園+溫泉+汗蒸幕）', done: false, pass: true },
           {
             id: 't4', text: 'SEA LIFE 釜山水族館門票', done: false,
             links: [
@@ -966,12 +1216,8 @@
               { label: 'KKday', url: 'https://www.kkday.com/zh-tw/product/productlist?keyword=SEA+LIFE+%E9%87%9C%E5%B1%B1' }
             ]
           },
-          {
-            id: 't5', text: '太宗台 Danubi 小火車確認與兌換', done: false, pass: true
-          },
-          {
-            id: 't6', text: '甘川洞文化村 Flipbook Studio（手翻書）', done: false, pass: true
-          }
+          { id: 't5', text: '太宗台 Danubi 小火車確認與兌換', done: false, pass: true },
+          { id: 't6', text: '甘川洞文化村 Flipbook Studio（手翻書）', done: false, pass: true }
         ],
         gear: [
           { id: 'g1', text: '旅平險與海外不便險', done: false },
@@ -1023,6 +1269,7 @@
     let currentDayIndex = 0;
     let expenseUnlocked = false;
     let pendingExpenseBtn = null;
+    let uploadTarget = { dayIdx: 0, itemIdx: 0 };
 
     function loadState() {
       try {
@@ -1034,7 +1281,11 @@
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        alert('儲存空間已滿，建議刪除部分照片或匯出 JSON 備份。');
+      }
     }
 
     function updateRateDisplay() {
@@ -1053,18 +1304,12 @@
           saveState();
           updateRateDisplay();
           renderExpenses();
-          if (showToast) {
-            alert(`已更新即時匯率：1 TWD ≈ ${state.rate} KRW`);
-          }
+          if (showToast) alert(`已更新即時匯率：1 TWD ≈ ${state.rate} KRW`);
           return;
         }
-      } catch (e) {
-        // 離線時沿用已儲存匯率
-      }
+      } catch (e) {}
       updateRateDisplay();
-      if (showToast) {
-        alert('目前無法連線抓取匯率，繼續使用目前設定的匯率。');
-      }
+      if (showToast) alert('目前無法連線抓取匯率，繼續使用目前設定的匯率。');
     }
 
     function applyFontSize() {
@@ -1125,6 +1370,11 @@
       }
     }
 
+    function getNaverUrl(item) {
+      const query = encodeURIComponent(item.naver || item.text.replace(/[｜|🚇🚌].*$/, '').trim());
+      return `https://map.naver.com/p/search/${query}`;
+    }
+
     function renderDays() {
       const tabsEl = document.getElementById('dayTabs');
       tabsEl.innerHTML = '';
@@ -1141,10 +1391,29 @@
       let html = `<div class="card-title"><span>${d.title}</span></div>`;
       d.items.forEach((item, i) => {
         const passHtml = item.pass ? `<div><span class="pass-tag">釜山pass不需要購票，請確認pass的搭配方案</span></div>` : '';
+        const photos = item.photos || [];
+        const photoStripHtml = photos.length ? `
+          <div class="photo-strip">
+            ${photos.map((src, pi) => `
+              <div class="photo-thumb-wrap">
+                <img src="${src}" class="photo-thumb" onclick="openLightbox('${src}')" />
+                <button class="photo-del-btn" onclick="deletePhoto(${currentDayIndex}, ${i}, ${pi})">×</button>
+              </div>
+            `).join('')}
+          </div>` : '';
+
         html += `
           <div class="timeline-item">
             <div class="time-pill">${item.time}</div>
-            <div class="timeline-content">${item.text}${passHtml}</div>
+            <div class="timeline-content">
+              <div>${item.text}</div>
+              ${passHtml}
+              <div class="item-actions">
+                <a class="action-chip naver" href="${getNaverUrl(item)}" target="_blank" rel="noopener">📍 Naver Map</a>
+                <button class="action-chip" onclick="triggerPhotoUpload(${currentDayIndex}, ${i})">📷 照片</button>
+              </div>
+              ${photoStripHtml}
+            </div>
             <button class="btn-del" onclick="deleteTimelineItem(${i})">×</button>
           </div>`;
       });
@@ -1154,6 +1423,50 @@
       detailEl.innerHTML = html;
     }
 
+    function triggerPhotoUpload(dayIdx, itemIdx) {
+      uploadTarget = { dayIdx, itemIdx };
+      const input = document.getElementById('photoUploadInput');
+      input.value = '';
+      input.click();
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 720;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          const item = state.days[uploadTarget.dayIdx].items[uploadTarget.itemIdx];
+          if (!item.photos) item.photos = [];
+          item.photos.push(dataUrl);
+          saveState();
+          renderDays();
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function deletePhoto(dayIdx, itemIdx, photoIdx) {
+      state.days[dayIdx].items[itemIdx].photos.splice(photoIdx, 1);
+      saveState();
+      renderDays();
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxModal').classList.add('show');
+    }
+
     function scrollDays(dir) {
       document.getElementById('dayTabs').scrollBy({ left: dir * 160, behavior: 'smooth' });
     }
@@ -1161,10 +1474,12 @@
     function addTimelineItem() {
       const time = document.getElementById('newItemTime').value.trim();
       const text = document.getElementById('newItemText').value.trim();
+      const naver = document.getElementById('newItemNaver').value.trim();
       if (!text) return;
-      state.days[currentDayIndex].items.push({ time: time || '彈性', text });
+      state.days[currentDayIndex].items.push({ time: time || '彈性', text, naver: naver || text, photos: [] });
       document.getElementById('newItemTime').value = '';
       document.getElementById('newItemText').value = '';
+      document.getElementById('newItemNaver').value = '';
       saveState();
       renderDays();
     }
@@ -1331,8 +1646,38 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'busan-trip-backup.json';
+      a.download = 'busan-trip-sync.json';
       a.click();
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported.days || !Array.isArray(imported.days)) {
+            alert('檔案格式不正確，請選擇本網頁匯出的 .json 檔案。');
+            return;
+          }
+          state = imported;
+          saveState();
+          applyFontSize();
+          updateRateDisplay();
+          currentDayIndex = 0;
+          renderDays();
+          renderBookings();
+          renderFoods();
+          renderPhrases();
+          renderExpenses();
+          alert('✅ 行程資料已同步更新完成！');
+        } catch (err) {
+          alert('無法讀取檔案，請確認是否為有效的 JSON 備份檔。');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
     }
 
     applyFontSize();
