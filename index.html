@@ -69,7 +69,25 @@
     .subtitle {
       font-size: 0.82rem;
       color: var(--brown-light);
-      margin-top: 3px;
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-rate-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--brown);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .header-actions {
@@ -196,7 +214,6 @@
       word-break: break-word;
     }
 
-    /* Day selector with horizontal arrows */
     .day-nav-wrap {
       display: flex;
       align-items: center;
@@ -286,7 +303,6 @@
       margin-top: 10px;
     }
 
-    /* Buttons & Inputs */
     .btn {
       background: var(--brown);
       color: #FFFFFF;
@@ -369,7 +385,6 @@
       grid-column: 1 / -1;
     }
 
-    /* Checklist */
     .check-block {
       padding: 10px 0;
       border-bottom: 1px dashed var(--border);
@@ -399,7 +414,6 @@
       color: var(--brown-light);
     }
 
-    /* Food tags */
     .food-item {
       padding: 8px 0;
       border-bottom: 1px dashed var(--border);
@@ -421,7 +435,6 @@
       margin-top: 2px;
     }
 
-    /* Phrase card */
     .phrase-card {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -451,7 +464,6 @@
       margin-top: 2px;
     }
 
-    /* Expense summary */
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -487,7 +499,6 @@
       font-size: 0.88rem;
     }
 
-    /* PIN Modal */
     .pin-overlay {
       position: fixed;
       inset: 0;
@@ -514,7 +525,6 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.18);
     }
 
-    /* Bottom Navigation */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -560,7 +570,12 @@
     <div class="header-top">
       <div>
         <h1>釜山六天五夜自由行</h1>
-        <div class="subtitle">2027.06.05（六）－ 06.10（四）｜固定住宿西面</div>
+        <div class="subtitle">
+          <span>2027.06.05（六）－ 06.10（四）｜固定住宿西面</span>
+          <button class="live-rate-pill" id="liveRateBadge" onclick="fetchLiveRate(true)" title="點擊更新即時匯率">
+            💱 <span id="liveRateText">1 TWD ≈ 42 KRW</span>
+          </button>
+        </div>
       </div>
       <div class="header-actions">
         <button class="btn btn-sm btn-outline" onclick="cycleFontSize()" id="fontBtn">字中</button>
@@ -709,6 +724,7 @@
           <span style="font-size:0.84rem; white-space:nowrap;">1 台幣 (TWD) ≈</span>
           <input type="number" id="rateInput" value="42" step="0.1" onchange="updateRate()" style="width:90px;" />
           <span style="font-size:0.84rem;">韓元 (KRW)</span>
+          <button class="btn btn-sm btn-pink" onclick="fetchLiveRate(true)" style="white-space:nowrap;">更新</button>
         </div>
         <div class="summary-grid">
           <div class="stat-box">
@@ -784,7 +800,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'busan_trip_2027_v3';
+    const STORAGE_KEY = 'busan_trip_2027_v5';
     const FONT_SIZES = [
       { label: '字小', size: '13.5px' },
       { label: '字中', size: '15px' },
@@ -800,102 +816,105 @@
         {
           label: 'Day 1｜6/5 (六)',
           title: '抵達釜山・西面商圈・廣安里無人機秀',
-          tip: '西面 → 廣安里可搭地鐵或計程車，晚間需預留散場人潮與返程時間。固定無人機秀不等於煙火秀，場次待 2027 官方公告確認。',
+          tip: '全程以地鐵移動，住宿飯店步行至凡內谷站（1 號線）約 5–8 分鐘。固定無人機秀不等於煙火秀，場次待 2027 官方公告確認。',
           items: [
             { time: '06:15', text: '台北起飛' },
             { time: '09:30', text: '抵達釜山金海國際機場' },
-            { time: '10:30–11:30', text: '前往西面飯店寄放行李' },
+            { time: '10:30–11:20', text: '前往西面飯店寄放行李｜🚇 機場站(輕軌) → 沙上(轉2號線) → 西面(轉1號線) → 凡內谷站 → 步行（約 40–50 分）' },
             { time: '11:30–12:30', text: '飯店附近休息、整理隨身物品' },
-            { time: '12:30–14:00', text: '西面午餐' },
+            { time: '12:30–14:00', text: '西面午餐｜🚇 步行至凡內谷站 → 1號線1站至西面站（約 10 分，或直接步行約 15 分）' },
             { time: '14:00–16:30', text: '西面商圈逛街、咖啡廳' },
-            { time: '16:30–17:30', text: '回飯店休息、整理' },
-            { time: '17:30–19:00', text: '前往廣安里，海邊晚餐' },
-            { time: '19:00–20:00', text: '沙灘散步、尋找觀賞位置' },
+            { time: '16:30–17:30', text: '回飯店休息、整理｜🚇 西面站 → 凡內谷站 → 步行（約 10–15 分）' },
+            { time: '17:30–18:10', text: '前往廣安里｜🚇 步行至凡內谷站 → 1號線至西面(轉2號線) → 廣安站 → 步行至沙灘（約 35–40 分）' },
+            { time: '18:10–19:10', text: '廣安里海邊晚餐' },
+            { time: '19:10–20:00', text: '沙灘散步、尋找觀賞位置' },
             { time: '20:00', text: '廣安里無人機燈光秀（待 2027 官方公告）' },
             { time: '20:30–21:30', text: '廣安大橋夜景、海邊拍照' },
-            { time: '21:30 後', text: '返回西面飯店' }
+            { time: '21:30 後', text: '返回西面飯店｜🚇 廣安站(2號線) → 西面(轉1號線) → 凡內谷站 → 步行（約 35–40 分）' }
           ]
         },
         {
           label: 'Day 2｜6/6 (日)',
-          title: '甘川文化村・太宗台・札嘎其市場・南浦洞',
-          tip: '此日景點較多，建議以計程車串接甘川 → 太宗台 → 南浦洞，省去轉乘等車時間。太宗台 Danubi 小火車需事先確認當日營運。',
+          title: '甘川文化村(手翻書)・太宗台・札嘎其市場・南浦洞',
+          tip: '此日為地鐵＋公車接駁，預留轉乘與等車時間；甘川洞文化村手翻書體驗（Flipbook Studio）與太宗台 Danubi 小火車皆包含在釜山 Pass 免費名單內，出發前確認營運狀態。',
           items: [
             { time: '08:00–09:00', text: '飯店早餐' },
-            { time: '09:00–10:00', text: '前往甘川文化村' },
-            { time: '10:00–12:00', text: '甘川文化村、小王子拍照點、彩色階梯、Stamp Tour' },
-            { time: '12:00–13:00', text: '午餐' },
-            { time: '13:00–14:00', text: '前往太宗台' },
+            { time: '09:00–09:45', text: '前往甘川文化村｜🚇 步行至凡內谷站 → 1號線至土城站（約 25–30 分）→ 轉公車/步行上山（約 15 分，總計約 40–45 分）' },
+            { time: '09:45–11:15', text: '甘川文化村、小王子拍照點、彩色階梯、Stamp Tour' },
+            { time: '11:15–12:00', text: '甘川洞文化村：手翻書體驗（Flipbook Studio）', pass: true },
+            { time: '12:00–13:00', text: '午餐（甘川文化村周邊）' },
+            { time: '13:00–14:00', text: '前往太宗台｜🚇 公車回土城站 → 1號線至南浦站（約 10 分）→ 轉公車至太宗台（約 30–35 分，總計約 45–55 分）' },
             { time: '14:00–16:30', text: '太宗台、Danubi 小火車、燈塔及海岸景觀', pass: true },
-            { time: '16:30–17:30', text: '前往南浦洞' },
+            { time: '16:30–17:10', text: '前往南浦洞/札嘎其市場｜🚌 公車回南浦站/札嘎其站（約 30–35 分）' },
             { time: '17:30–19:00', text: '札嘎其市場海鮮晚餐' },
-            { time: '19:00–20:30', text: '光復路商圈、BIFF 廣場逛街' },
-            { time: '20:30 後', text: '返回西面飯店' }
+            { time: '19:00–20:30', text: '光復路商圈、BIFF 廣場逛街（札嘎其站步行約 5–10 分）' },
+            { time: '20:30 後', text: '返回西面飯店｜🚇 南浦/札嘎其站(1號線) → 凡內谷站 → 步行（約 25–30 分）' }
           ]
         },
         {
           label: 'Day 3｜6/7 (一)',
           title: '海雲台藍線公園・青沙浦・海雲台夜景',
-          tip: 'Sky Capsule 務必提前預約！實際搭乘及回程時間依預約時段、現場班次與人潮調整。',
+          tip: 'DIART coffee 土耳其蜂蜜乳酪麵包約 13:00 售完，建議抵達青沙浦後先買再吃八道海帶！膠囊列車需事先預約（不含釜山 Pass），回程海岸列車可用釜山 Pass 兌換。',
           items: [
             { time: '08:00–09:00', text: '早餐' },
-            { time: '09:00–10:00', text: '前往海雲台尾浦站' },
-            { time: '10:00–11:00', text: 'Sky Capsule：尾浦 → 青沙浦' },
-            { time: '11:00–12:00', text: '青沙浦燈塔、海岸拍照' },
-            { time: '12:00–13:00', text: '午餐' },
-            { time: '13:00–13:30', text: '搭乘海岸列車返回尾浦', pass: true },
-            { time: '13:30–15:00', text: '海雲台海水浴場散步' },
-            { time: '15:00–17:00', text: 'SEA LIFE 釜山水族館' },
-            { time: '17:00–18:30', text: '海雲台商圈晚餐' },
-            { time: '19:00–20:30', text: 'The Bay 101 夜景' },
-            { time: '20:30 後', text: '返回西面飯店' }
+            { time: '09:00–09:55', text: '前往海雲台尾浦站｜🚇 步行至凡內谷站 → 1號線至西面(轉2號線) → 海雲台/中洞站 → 步行/轉乘至尾浦站（約 45–55 分）' },
+            { time: '10:00–11:00', text: '海雲台膠囊列車（Sky Capsule）：尾浦 → 青沙浦（需事先預約購票）' },
+            { time: '11:00–11:45', text: '青沙浦燈塔、海岸拍照（小鎌倉平交道）' },
+            { time: '11:45–12:00', text: 'DIART coffee (THE ART) 買土耳其蜂蜜乳酪麵包外帶（⚠️ 約 13:00 售完，先買！）' },
+            { time: '12:00–13:00', text: '午餐：八道海帶青沙浦店（步行約 5–10 分）' },
+            { time: '13:00–13:30', text: '搭乘海雲台海邊小火車（海岸列車）返回尾浦', pass: true },
+            { time: '13:30–15:00', text: '海雲台海水浴場散步（尾浦站步行約 10–15 分）' },
+            { time: '15:00–17:00', text: 'SEA LIFE 釜山水族館（海水浴場內，步行約 5 分）' },
+            { time: '17:00–18:30', text: '晚餐：釜山 森多真足餐廳（吃豬腳）｜🚇 海雲台站出發（依分店位置，步行＋地鐵預估約 15–35 分）' },
+            { time: '19:00–20:30', text: 'The Bay 101 夜景（海雲台站/冬柏站步行約 15–20 分）' },
+            { time: '20:30 後', text: '返回西面飯店｜🚇 冬柏/海雲台站(2號線) → 西面(轉1號線) → 凡內谷站 → 步行（約 40–50 分）' }
           ]
         },
         {
           label: 'Day 4｜6/8 (二)',
           title: 'CLUBD OASIS 海景水上樂園・溫泉・民樂海鮮',
-          tip: '先完成水上樂園與水療活動，再前往民樂用餐，避免濕身後長時間移動。購票前確認票種是否包含水上樂園、溫泉與汗蒸幕。',
+          tip: '先完成水上樂園與水療活動，再搭地鐵前往民樂用餐，避免濕身後長時間吹風。',
           items: [
             { time: '08:30–09:30', text: '早餐' },
-            { time: '09:30–10:30', text: '前往海雲台 CLUBD OASIS', pass: true },
+            { time: '09:30–10:25', text: '前往海雲台 CLUBD OASIS｜🚇 步行至凡內谷站 → 1號線至西面(轉2號線) → 中洞/海雲台站 → 步行（約 45–55 分）', pass: true },
             { time: '10:30–13:00', text: '水上樂園、海景泳池' },
             { time: '13:00–14:00', text: '園區內午餐' },
             { time: '14:00–16:00', text: '溫泉、海景泡湯' },
             { time: '16:00–17:30', text: '汗蒸幕、休息' },
-            { time: '17:30–18:30', text: '前往民樂水產市場' },
+            { time: '17:30–18:10', text: '前往民樂水產市場｜🚇 中洞/海雲台站(2號線) → 民樂站 → 步行（約 25–35 分）' },
             { time: '18:30–20:00', text: '海鮮晚餐' },
             { time: '20:00–20:30', text: '民樂海邊散步' },
-            { time: '20:30 後', text: '返回西面飯店' }
+            { time: '20:30 後', text: '返回西面飯店｜🚇 民樂站(2號線) → 西面(轉1號線) → 凡內谷站 → 步行（約 35–45 分）' }
           ]
         },
         {
           label: 'Day 5｜6/9 (三)',
           title: '機張市場・海東龍宮寺・西面韓式烤肉',
-          tip: '機張市場與海東龍宮寺安排在同一天，減少跨區移動；兩點之間建議搭計程車。',
+          tip: '機張線距離市區較遠，地鐵轉乘東海線需預留較充裕的交通時間。',
           items: [
             { time: '08:00–09:00', text: '早餐' },
-            { time: '09:00–10:00', text: '從西面前往機張' },
-            { time: '10:00–11:30', text: '機張市場、海鮮早午餐（松葉蟹）' },
-            { time: '11:30–12:00', text: '前往海東龍宮寺' },
+            { time: '09:00–10:15', text: '前往機張｜🚇 步行至凡內谷站 → 1號線至西面(轉2號線) → BEXCO(轉東海線) → 機張站 → 步行（約 65–75 分）' },
+            { time: '10:15–11:30', text: '機張市場、海鮮早午餐（松葉蟹）' },
+            { time: '11:30–12:00', text: '前往海東龍宮寺｜🚇 機張站(東海線) → 奧西利亞站（約 5 分）→ 轉公車/步行（約 15–20 分，總計約 25–30 分）' },
             { time: '12:00–14:00', text: '海東龍宮寺參觀、拍照、祈福' },
-            { time: '14:00–15:30', text: '返回西面' },
+            { time: '14:00–15:20', text: '返回西面｜🚇 奧西利亞站(東海線) → BEXCO(轉2號線) → 西面站（約 60–75 分）' },
             { time: '15:30–17:30', text: '西面自由活動、咖啡廳' },
             { time: '18:00–20:00', text: '韓式烤肉吃到飽' },
-            { time: '20:00 後', text: '西面商圈逛街、返回飯店' }
+            { time: '20:00 後', text: '西面商圈逛街、返回飯店｜🚇 西面站(1號線) → 凡內谷站 → 步行（約 10–15 分）' }
           ]
         },
         {
           label: 'Day 6｜6/10 (四)',
           title: '西面最後採購・退房・返台',
-          tip: '建議預留足夠機場交通與報到時間；若行李較多，可從西面直接搭計程車前往金海機場。',
+          tip: '建議預留足夠機場交通與報到時間；搭地鐵＋輕軌請注意尖峰人潮與行李搬運。',
           items: [
             { time: '08:30–09:30', text: '早餐' },
             { time: '09:30–10:30', text: '整理行李、退房並寄放行李' },
-            { time: '10:30–12:00', text: '西面商圈最後採購' },
-            { time: '12:00–13:00', text: '午餐' },
+            { time: '10:30–12:00', text: '西面商圈最後採購｜🚇 步行至凡內谷站 → 西面站（約 10 分，或步行約 15 分）' },
+            { time: '12:00–13:00', text: '午餐（西面商圈）' },
             { time: '13:00–14:30', text: '咖啡廳、自由活動' },
-            { time: '14:30–15:30', text: '返回飯店領取行李' },
-            { time: '16:00–16:30', text: '前往金海國際機場' },
+            { time: '14:30–15:00', text: '返回飯店領取行李｜🚇 西面站 → 凡內谷站 → 步行（約 10–15 分）' },
+            { time: '15:30–16:30', text: '前往金海國際機場｜🚇 步行至凡內谷站 → 1號線至西面(轉2號線) → 沙上(轉輕軌) → 機場站（約 45–55 分）' },
             { time: '17:00–18:00', text: '機場報到、行李托運' },
             { time: '20:05', text: '釜山起飛 → 21:30 抵達台北' }
           ]
@@ -928,7 +947,7 @@
         ],
         tickets: [
           {
-            id: 't1', text: '海雲台 Sky Capsule（尾浦 → 青沙浦）', done: false,
+            id: 't1', text: '海雲台膠囊列車（Sky Capsule：尾浦 → 青沙浦）', done: false,
             links: [
               { label: 'Klook', url: 'https://www.klook.com/zh-TW/search/result/?query=%E6%B5%B7%E9%9B%B2%E5%8F%B0%E5%A4%A9%E7%A9%BA%E8%86%A0%E5%9B%8A' },
               { label: 'Trip.com', url: 'https://tw.trip.com/global-search/searchlist/search/?keyword=%E6%B5%B7%E9%9B%B2%E5%8F%B0%E8%97%8D%E7%B7%9A%E5%85%AC%E5%9C%92' }
@@ -949,6 +968,9 @@
           },
           {
             id: 't5', text: '太宗台 Danubi 小火車確認與兌換', done: false, pass: true
+          },
+          {
+            id: 't6', text: '甘川洞文化村 Flipbook Studio（手翻書）', done: false, pass: true
           }
         ],
         gear: [
@@ -972,7 +994,9 @@
           { name: 'BIFF 廣場元祖黑糖餅', desc: '現炸夾滿堅果的經典街邊小吃。' }
         ]},
         { area: '海雲台 / 青沙浦 / 民樂', list: [
-          { name: '青沙浦烤貝 / 海鮮拉麵', desc: 'Day 3 搭完 Sky Capsule 後享用。' },
+          { name: 'DIART coffee (THE ART)', desc: 'Day 3 必買土耳其蜂蜜乳酪麵包外帶（⚠️ 約 13:00 售完）。' },
+          { name: '八道海帶青沙浦店', desc: 'Day 3 午餐，濃郁鮮甜的海帶湯料理。' },
+          { name: '釜山 森多真足餐廳', desc: 'Day 3 晚餐，招牌Q彈豬腳。' },
           { name: '民樂水產市場生魚片套餐', desc: 'Day 4 泡完湯後的鮮美晚餐。' },
           { name: '海雲台傳統市場小吃', desc: '糖餅、釜山魚板、辣炒年糕。' }
         ]},
@@ -1011,6 +1035,36 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function updateRateDisplay() {
+      const rate = Number(state.rate || 42).toFixed(2).replace(/\.00$/, '');
+      document.getElementById('liveRateText').textContent = `1 TWD ≈ ${rate} KRW`;
+    }
+
+    async function fetchLiveRate(showToast = false) {
+      const badgeText = document.getElementById('liveRateText');
+      if (showToast) badgeText.textContent = '更新中...';
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/TWD');
+        const data = await res.json();
+        if (data && data.rates && data.rates.KRW) {
+          state.rate = Number(data.rates.KRW.toFixed(2));
+          saveState();
+          updateRateDisplay();
+          renderExpenses();
+          if (showToast) {
+            alert(`已更新即時匯率：1 TWD ≈ ${state.rate} KRW`);
+          }
+          return;
+        }
+      } catch (e) {
+        // 離線時沿用已儲存匯率
+      }
+      updateRateDisplay();
+      if (showToast) {
+        alert('目前無法連線抓取匯率，繼續使用目前設定的匯率。');
+      }
     }
 
     function applyFontSize() {
@@ -1212,6 +1266,7 @@
     function updateRate() {
       state.rate = parseFloat(document.getElementById('rateInput').value) || 42;
       saveState();
+      updateRateDisplay();
       renderExpenses();
     }
 
@@ -1281,11 +1336,13 @@
     }
 
     applyFontSize();
+    updateRateDisplay();
     renderDays();
     renderBookings();
     renderFoods();
     renderPhrases();
     renderExpenses();
+    fetchLiveRate(false);
   </script>
 </body>
 </html>
